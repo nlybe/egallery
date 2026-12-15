@@ -5,6 +5,7 @@
  */
 
 use Egallery\EgalleryOptions;
+use Egallery\GeoLocation;
 
  /**
  * Add gallery option on entities, if enabled on settings
@@ -23,6 +24,8 @@ function egallery_entity_menu_setup(\Elgg\Event $event) {
         !in_array($sub, ['user', 'group']) 
         && EgalleryOptions::isEntityTypeGalleryEnabled($sub) 
         && $entity->canEdit()
+        // e.g. only the owner of a map can add a gallery to it
+        && $entity->canWriteToContainer(0, 'object', EntityGallery::SUBTYPE)
     ) {
         $options = [
             'name' => "egallery_{$sub}",
@@ -150,7 +153,12 @@ function egallery_item_upload(\Elgg\Event $event) {
     elgg_gatekeeper();
     $return = $event->getValue();
     
-    $file = $event->getParam('upload')->file;
+    // a refused or failed upload has an error instead of a file
+    $file = $event->getParam('upload')->file ?? null;
+    if (!$file instanceof \GalleryItem) {
+        return $return;
+    }
+
     return elgg_call(ELGG_IGNORE_ACCESS, function() use ($file) {
         $fh = get_entity($file->getGUID());
         $container = $fh->getContainerentity();   
@@ -160,6 +168,9 @@ function egallery_item_upload(\Elgg\Event $event) {
         $fh->access_id = $container->access_id;    
         $fh->save();
         $source = $fh->getFilenameOnFilestore();
+
+        // only the original has the EXIF data, so read it before resizing
+        GeoLocation::saveFromFile($fh, $source);
     
         $icon_sizes = elgg_get_config('gallery_item_sizes'); 
         foreach ($icon_sizes as $name => $size_info) {   
@@ -244,4 +255,91 @@ function egallery_title_menu_setup(\Elgg\Event $event) {
     }
 
     return $return;
+}
+
+/**
+ * Only the owner of a map can add a gallery or photos to it. Admins bypass this check
+ *
+ * @param \Elgg\Event $event 'container_permissions_check', 'object'
+ *
+ * @return bool|void
+ */
+function egallery_map_container_permissions(\Elgg\Event $event) {
+    $container = $event->getParam('container');
+    $subtype = $event->getParam('subtype');
+
+    if ($subtype === GalleryItem::SUBTYPE && $container instanceof \EntityGallery) {
+        $container = $container->getContainerEntity();
+    } 
+    elseif ($subtype !== EntityGallery::SUBTYPE) {
+        return;
+    }
+
+    if (!$container instanceof \ElggMap) {
+        return;
+    }
+
+    $user = $event->getUserParam();
+
+    return $user instanceof \ElggUser && $user->guid === $container->owner_guid;
+}
+
+/**
+ * Give to the sharemaps plugin the photos of a map which have a location
+ *
+ * @param \Elgg\Event $event 'map_photos', 'sharemaps'
+ *
+ * @return array|void
+ */
+function egallery_map_photos(\Elgg\Event $event) {
+    $map = $event->getEntityParam();
+    if (
+        !$map instanceof \ElggMap
+        || EgalleryOptions::getParams('show_photos_on_maps') !== 'yes'
+        || !EgalleryOptions::isEntityTypeGalleryEnabled($map->getSubtype())
+    ) {
+        return;
+    }
+
+    $gallery = EntityGallery::getGallery($map);
+    if (!$gallery) {
+        return;
+    }
+
+    $photos = $event->getValue();
+    foreach ($gallery->getGalleryImages() as $item) {
+        $lat = $item->{'geo:lat'};
+        $long = $item->{'geo:long'};
+        $located = is_numeric($lat) && is_numeric($long);
+
+        // those who can change positions also get the photos which have none, so as to place them
+        $editable = $item->canSetPosition();
+        if (!$located && !$editable) {
+            continue;
+        }
+
+        $image_url = elgg_get_site_url() . "egallery/item/{$item->guid}";
+        $file = md5($item->time_created) . '.jpg';
+
+        $photo = [
+            'lat' => $located ? (float) $lat : null,
+            'long' => $located ? (float) $long : null,
+            // shown as text by the script, so entities must not be encoded
+            'title' => html_entity_decode((string) $item->getDisplayName(), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            // same text and image as when a photo is opened from the gallery
+            'caption' => html_entity_decode((string) ($item->description ? $item->getDescription() : $item->title), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            'url' => $item->getURL(),
+            'thumb' => "{$image_url}/small/{$file}",
+            'preview' => "{$image_url}/master/{$file}",
+        ];
+
+        if ($editable) {
+            $photo['guid'] = $item->guid;
+            $photo['action'] = 'egallery/gallery_item_position';
+        }
+
+        $photos[] = $photo;
+    }
+
+    return $photos;
 }

@@ -95,5 +95,15 @@ return [
     'egallery:owner' => "%s's galleries",
     'egallery:add:gallery:groups' => "Προσθήκη άλμπουμ",
         
+
+    // photos on maps
+    'egallery:settings:show_photos_on_maps' => "Εμφάνιση φωτογραφιών στους χάρτες",
+    'egallery:settings:show_photos_on_maps:note' => "Οι φωτογραφίες με γεωγραφική θέση, στο άλμπουμ ενός χάρτη του πρόσθετου sharemaps, εμφανίζονται πάνω στον χάρτη. Απενεργοποιήστε το αν δεν πρέπει να αποκαλύπτονται οι θέσεις των φωτογραφιών.",
+    'egallery:upgrade:2026121400:title' => 'Ανάγνωση θέσεων φωτογραφιών',
+    'egallery:upgrade:2026121400:description' => 'Αποθηκεύει τη γεωγραφική θέση των ήδη ανεβασμένων φωτογραφιών, ώστε να εμφανίζονται στους χάρτες.',
+
+    'egallery:item:position:saved' => "Η θέση της φωτογραφίας αποθηκεύτηκε",
+    'egallery:item:position:removed' => "Η φωτογραφία αφαιρέθηκε από τον χάρτη",
+    'egallery:item:position:invalid' => "Η θέση της φωτογραφίας δεν είναι έγκυρη",
 ];
 

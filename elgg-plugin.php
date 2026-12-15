@@ -12,7 +12,7 @@ require_once(dirname(__FILE__) . '/lib/functions.php');
 return [
     'plugin' => [
         'name' => 'Entities Gallery',
-		'version' => '5.5.2',
+		'version' => '5.6.0',
 		'dependencies' => [
 			'dropzonejs_api' => [
 				'must_be_active' => true,
@@ -52,6 +52,7 @@ return [
         'egallery/get_latest_item' => [],
         'egallery/gallery_set_cover' => [],
         'egallery/gallery_item_edit' => [],
+        'egallery/gallery_item_position' => [],
     ],
 	'routes' => [
         'edit:object:entity_gallery' => [
@@ -132,6 +133,16 @@ return [
 				'egallery_filter_full_view_vars' => [],
 			],
 		],
+		'container_permissions_check' => [
+			'object' => [
+				'egallery_map_container_permissions' => [],
+			],
+		],
+		'map_photos' => [
+			'sharemaps' => [
+				'egallery_map_photos' => [],
+			],
+		],
 		'prepare' => [
 			'menu:title:object:entity_gallery' => [
 				'egallery_title_menu_setup' => [],
@@ -145,6 +156,7 @@ return [
 		'gallery_site_menu_item' => 'yes',
 		'enable_tidypics_import' => 'no',
 		'tidypics_import_admin_only' => 'no',
+		'show_photos_on_maps' => 'yes',
 	],
 	'widgets' => [
 		'entity_gallery' => [
@@ -158,6 +170,9 @@ return [
 		'css/admin' => [
 			'egallery/egallery_admin.css' => [],
 		],
+	],
+	'upgrades' => [
+		\Egallery\Upgrades\ReadPhotoLocations::class,
 	],
 ];
 

@@ -23,6 +23,18 @@ echo elgg_view_field([
     '#help' => elgg_echo('egallery:settings:gallery_site_menu_item:note'),
 ]);
 
+// set if show the located photos of a map's gallery on the map
+echo elgg_view_field([
+    'id' => 'show_photos_on_maps',
+    '#type' => 'checkbox',
+    'name' => 'params[show_photos_on_maps]',
+    'switch' => true,
+    'value' => 'yes',
+    'checked' => ($plugin->getSetting('show_photos_on_maps') === 'yes'), 
+    '#label' => elgg_echo('egallery:settings:show_photos_on_maps'),
+    '#help' => elgg_echo('egallery:settings:show_photos_on_maps:note'),
+]);
+
 // set if display short description for each photo
 echo elgg_view_field([
     'id' => 'show_description',

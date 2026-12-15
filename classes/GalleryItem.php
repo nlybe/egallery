@@ -34,6 +34,18 @@ class GalleryItem extends ElggFile {
     }
 
     /**
+     * Can the position of the photo on a map be changed by the current user?
+     * Same as who can add photos to the gallery, e.g. only the owner of a map
+     * 
+     * @return boolean
+     */
+    public function canSetPosition(): bool {
+        $gallery = $this->getContainerEntity();
+
+        return $gallery instanceof \EntityGallery && $gallery->canWriteToContainer(0, 'object', self::SUBTYPE);
+    }
+
+    /**
      * Get image description
      * 
      * @return boolean

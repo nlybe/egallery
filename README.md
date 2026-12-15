@@ -1,6 +1,6 @@
 # Attach photos on Elgg Entities
 
-![Elgg 5.0](https://img.shields.io/badge/Elgg-5.0-orange.svg?style=flat-square)
+![Elgg 5.1](https://img.shields.io/badge/Elgg-5.1-orange.svg?style=flat-square)
 
 This plugin offers users the feature to create galleries and upload photos.
 

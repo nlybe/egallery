@@ -38,6 +38,13 @@ if ($guid == 0) {
         return elgg_error_response(elgg_echo('egallery:invalid_access'));
     }
     
+    if ($entity->container_guid !== (int) $container_guid) {
+        $container = get_entity((int) $container_guid);
+        if (!$container || !$container->canWriteToContainer(0, 'object', GalleryItem::SUBTYPE)) {
+            return elgg_error_response(elgg_echo('egallery:invalid_access'));
+        }
+    }
+
     if (!$title) {
         // user blanked title, but we need one
         $title = $entity->title;

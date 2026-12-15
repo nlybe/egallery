@@ -68,7 +68,9 @@ if (is_array($images) && sizeof($images) > 0) {
 		$file->close();
 		copy($image->getFilenameOnFilestore(), $file->getFilenameOnFilestore());
         
-        if ($file->save()) {                
+        if ($file->save()) {
+            \Egallery\GeoLocation::saveFromFile($file, $image->getFilenameOnFilestore());
+
             $icon_sizes = elgg_get_config('gallery_item_sizes'); 
             foreach ($icon_sizes as $name => $size_info) {   
                 try {

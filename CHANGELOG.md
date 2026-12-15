@@ -1,5 +1,15 @@
 # Change Log
 
+## 5.6.0 (Dec 2026)
+Integration with [sharemaps](https://github.com/nlybe/Elgg-Sharemaps) plugin, so photos in the gallery of a sharemaps map are shown on the map, and the map owner can correct their positions.
+
+- Read the GPS position from the EXIF data of the original at upload and tidypics import, and save it as geo:lat / geo:long
+- Add the "Read photo locations" upgrade for photos uploaded before 
+- Answer the sharemaps "map_photos" event with the located photos, with setting "Show photos on maps" to turn it off
+- Only the owner of a map (and admins) can add a gallery or photos to it
+- Fix the upload handler failing on refused or failed uploads
+- Add English and Greek strings
+
 ## 5.5.2 (Aug 2023)
 
 - Improve error messages and redirects

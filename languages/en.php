@@ -119,5 +119,15 @@ return [
     'egallery:menu:title' => 'Edit %s photo gallery',
     'egallery:photos:view:title' => 'Photos',
     
+
+    // photos on maps
+    'egallery:settings:show_photos_on_maps' => "Show photos on maps",
+    'egallery:settings:show_photos_on_maps:note' => "Photos with a location, in the gallery of a map of the sharemaps plugin, are shown on the map. Disable it if the positions of the photos should not be revealed.",
+    'egallery:upgrade:2026121400:title' => 'Read photo locations',
+    'egallery:upgrade:2026121400:description' => 'Saves the location of already uploaded photos, so as to show them on maps.',
+
+    'egallery:item:position:saved' => "The position of the photo was saved",
+    'egallery:item:position:removed' => "The photo was removed from the map",
+    'egallery:item:position:invalid' => "The position of the photo is not valid",
 ];
 
