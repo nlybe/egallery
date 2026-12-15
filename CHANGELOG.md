@@ -11,6 +11,7 @@ Integration with [sharemaps](https://github.com/nlybe/Elgg-Sharemaps) plugin, so
 - Add English and Greek strings
 - Add selecting several photos of a gallery and deleting them with one click
 - Add sorting of the photos of a gallery: newest, oldest, date taken, title A-Z, title Z-A and custom order
+- Added mass photos deletion on gallery
 
 ## 5.5.2 (Aug 2023)
 
