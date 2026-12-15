@@ -14,6 +14,10 @@ return [
         'name' => 'Entities Gallery',
 		'version' => '5.6.0',
 		'dependencies' => [
+			// optional, the photos of a map's gallery are shown on the map
+			'sharemaps' => [
+				'must_be_active' => false,
+			],
 			'dropzonejs_api' => [
 				'must_be_active' => true,
                 'version' => '>5'
