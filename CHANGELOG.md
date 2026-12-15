@@ -9,6 +9,8 @@ Integration with [sharemaps](https://github.com/nlybe/Elgg-Sharemaps) plugin, so
 - Only the owner of a map (and admins) can add a gallery or photos to it
 - Fix the upload handler failing on refused or failed uploads
 - Add English and Greek strings
+- Add selecting several photos of a gallery and deleting them with one click
+- Add sorting of the photos of a gallery: newest, oldest, date taken, title A-Z, title Z-A and custom order
 
 ## 5.5.2 (Aug 2023)
 

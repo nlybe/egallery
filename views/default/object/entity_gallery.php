@@ -79,6 +79,10 @@ if ($full && !elgg_in_context('gallery')) {
     }
 
     $vars['thumb_size'] = 'medium';
+    $vars['sort'] = $entity->resolveSort(get_input('sort'));
+    $vars['selectable'] = true;
+    $vars['sortable'] = $entity->canEdit() && $vars['sort'] === EntityGallery::SORT_CUSTOM;
+    echo elgg_view('egallery/gallery_sort', $vars);
     echo elgg_view('egallery/gallery_images', $vars);
 
     // finally show the comments

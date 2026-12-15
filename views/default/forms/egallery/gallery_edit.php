@@ -64,6 +64,20 @@ echo elgg_view_field([
     '#label' => elgg_echo('comments'),
 ]);
 
+$sort_options = [];
+foreach (EntityGallery::getSortOptions() as $option) {
+    $sort_options[$option] = elgg_echo("egallery:sort:$option");
+}
+
+echo elgg_view_field([
+    '#type' => 'dropdown',
+    'name' => 'sort_default',
+    'value' => elgg_extract('sort_default', $vars) ?: EntityGallery::SORT_NEWEST,
+    'options_values' => $sort_options,
+    '#label' => elgg_echo('egallery:sort:default'),
+    '#help' => elgg_echo('egallery:sort:default:help'),
+]);
+
 ?>
 
 <div class="elgg-foot">

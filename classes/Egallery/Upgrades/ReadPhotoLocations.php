@@ -55,11 +55,18 @@ class ReadPhotoLocations extends AsynchronousUpgrade {
                 $original->setFilename(elgg_strtolower("gallery_item/{$item->originalfilename}"));
             }
 
-            GeoLocation::saveFromFile($item, $original->getFilenameOnFilestore());
+            $this->readItem($item, $original->getFilenameOnFilestore());
             $result->addSuccesses();
         }
 
         return $result;
+    }
+
+    /**
+     * Read the EXIF data of the original of an item
+     */
+    protected function readItem(\GalleryItem $item, string $path): void {
+        GeoLocation::saveFromFile($item, $path);
     }
 
     private function getOptions(array $options = []): array {

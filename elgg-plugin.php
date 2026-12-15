@@ -57,6 +57,8 @@ return [
         'egallery/gallery_set_cover' => [],
         'egallery/gallery_item_edit' => [],
         'egallery/gallery_item_position' => [],
+        'egallery/gallery_item_order' => [],
+        'egallery/gallery_items_delete' => [],
     ],
 	'routes' => [
         'edit:object:entity_gallery' => [
@@ -177,6 +179,7 @@ return [
 	],
 	'upgrades' => [
 		\Egallery\Upgrades\ReadPhotoLocations::class,
+		\Egallery\Upgrades\ReadPhotoDates::class,
 	],
 ];
 

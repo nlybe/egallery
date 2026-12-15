@@ -13,6 +13,8 @@ class EntityGallery extends ElggObject {
         "cover_guid"        => NULL,
         "tags"              => NULL,
         "comments_on"       => NULL,
+        "sort_default"      => NULL,
+        "item_order"        => NULL,
     );    
 
     protected function initializeAttributes() {
@@ -34,22 +36,135 @@ class EntityGallery extends ElggObject {
         return elgg_echo('egallery:add:value', [$container->title]);
     }
     
+    const SORT_NEWEST = 'newest';
+    const SORT_OLDEST = 'oldest';
+    const SORT_TAKEN = 'taken';
+    const SORT_TITLE_ASC = 'title_asc';
+    const SORT_TITLE_DESC = 'title_desc';
+    const SORT_CUSTOM = 'custom';
+
+    /**
+     * Available sort options of the photos, the first is the default of new galleries
+     *
+     * @return string[]
+     */
+    public static function getSortOptions(): array {
+        return [
+            self::SORT_NEWEST,
+            self::SORT_OLDEST,
+            self::SORT_TAKEN,
+            self::SORT_TITLE_ASC,
+            self::SORT_TITLE_DESC,
+            self::SORT_CUSTOM,
+        ];
+    }
+
+    /**
+     * The sort option chosen by the owner of the gallery for the visitors
+     *
+     * @return string
+     */
+    public function getDefaultSort(): string {
+        $sort = $this->sort_default;
+
+        return in_array($sort, self::getSortOptions(), true) ? $sort : self::SORT_NEWEST;
+    }
+
+    /**
+     * Get a valid sort option
+     *
+     * @param string|null $sort requested sort option
+     * @return string the requested one, or the default of the gallery if it is empty or unknown
+     */
+    public function resolveSort($sort = null): string {
+        return in_array($sort, self::getSortOptions(), true) ? $sort : $this->getDefaultSort();
+    }
+
+    /**
+     * The guids of the photos in the custom order. Photos added later are not listed
+     *
+     * @return int[]
+     */
+    public function getItemOrder(): array {
+        $order = (string) $this->item_order;
+
+        return $order === '' ? [] : array_map('intval', explode(',', $order));
+    }
+
+    /**
+     * Save the custom order of the photos
+     *
+     * @param int[] $guids
+     * @return void
+     */
+    public function setItemOrder(array $guids): void {
+        $this->item_order = implode(',', array_unique(array_map('intval', $guids)));
+    }
+
     /**
      * Get the images of this gallery
-     * 
-     * @return type
+     *
+     * @param int         $limit Maximum number of images, 0 for all
+     * @param string|null $sort  One of getSortOptions(). Empty or unknown values give the default of the gallery
+     * @return GalleryItem[]
      */
-    public function getGalleryImages($limit = 0) {
-        $images = elgg_get_entities([
+    public function getGalleryImages($limit = 0, $sort = null) {
+        $sort = $this->resolveSort($sort);
+
+        $options = [
             'type' => 'object',
             'subtype' => GalleryItem::SUBTYPE,
             'container_guid' => $this->guid,
             'limit' => $limit,
-        ]);
-        
-        return $images;
+        ];
+
+        switch ($sort) {
+            case self::SORT_OLDEST:
+                $options['order_by'] = [
+                    new \Elgg\Database\Clauses\OrderByClause('e.time_created', 'ASC'),
+                    new \Elgg\Database\Clauses\OrderByClause('e.guid', 'ASC'),
+                ];
+                break;
+            case self::SORT_TITLE_ASC:
+            case self::SORT_TITLE_DESC:
+                $options['order_by_metadata'] = [
+                    'name' => 'title',
+                    'direction' => $sort === self::SORT_TITLE_ASC ? 'ASC' : 'DESC',
+                    'as' => 'text',
+                ];
+                break;
+            case self::SORT_TAKEN:
+            case self::SORT_CUSTOM:
+                // these are sorted below, on all the photos
+                $options['limit'] = 0;
+                $options['order_by'] = [
+                    new \Elgg\Database\Clauses\OrderByClause('e.time_created', 'ASC'),
+                    new \Elgg\Database\Clauses\OrderByClause('e.guid', 'ASC'),
+                ];
+                break;
+        }
+
+        $images = elgg_get_entities($options);
+        if (!$images) {
+            return [];
+        }
+
+        if ($sort === self::SORT_TAKEN) {
+            // photos without a date taken are placed by the date they were uploaded; the sort is stable
+            usort($images, function ($a, $b) {
+                return ((int) ($a->taken_time ?: $a->time_created)) <=> ((int) ($b->taken_time ?: $b->time_created));
+            });
+        } elseif ($sort === self::SORT_CUSTOM) {
+            // photos which are not in the saved order, such as new ones, go last
+            $position = array_flip($this->getItemOrder());
+            usort($images, function ($a, $b) use ($position) {
+                return ($position[$a->guid] ?? PHP_INT_MAX) <=> ($position[$b->guid] ?? PHP_INT_MAX);
+            });
+        }
+
+        return $limit > 0 ? array_slice($images, 0, $limit) : $images;
     }
-    
+
     /**
      * Retreive the cover image of this gallery
      * If has not been set, return the latest image
@@ -67,7 +182,7 @@ class EntityGallery extends ElggObject {
         }
         
         // else
-        $images = $this->getGalleryImages(1);
+        $images = $this->getGalleryImages(1, self::SORT_NEWEST);
         if ($images) {
             return $images[0];
         }

@@ -20,6 +20,5 @@ composer require nlybe/egallery
 
 ## Future Improvements
 
-- Add photos sorting option
 - Add mass photos deletion
 - Enrich images features

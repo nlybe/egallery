@@ -17,7 +17,7 @@ $file = get_entity(get_input("file_guid"));
 if (!$file instanceof \GalleryItem) {
     $gallery = get_entity(get_input("container_guid"));
     if ($gallery instanceof \EntityGallery) {
-        $images = $gallery->getGalleryImages(1);
+        $images = $gallery->getGalleryImages(1, EntityGallery::SORT_NEWEST);
         $file = $images[0];
     }
 }

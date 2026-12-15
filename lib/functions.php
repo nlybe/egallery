@@ -23,6 +23,7 @@ function entity_gallery_prepare_form_vars($container = null, $egallery = null) {
         'entity' => $egallery,
         'guid' => null,
         'comments_on' => NULL,
+        'sort_default' => NULL,
     ];
 
     if ($egallery) {

@@ -11,6 +11,7 @@ $tags = get_input("tags");
 $guid = (int) get_input('guid');
 $container_guid = get_input('container_guid', elgg_get_logged_in_user_guid());
 $comments_on = get_input("comments_on");
+$sort_default = get_input("sort_default");
 
 // get the container entity
 $container = get_entity($container_guid);
@@ -63,6 +64,7 @@ $entity->description = $description;
 $entity->tags = elgg_string_to_array($tags);
 $entity->container_guid = $container_guid;
 $entity->comments_on = $comments_on;
+$entity->sort_default = in_array($sort_default, EntityGallery::getSortOptions(), true) ? $sort_default : EntityGallery::SORT_NEWEST;
 $entity->access_id = $access_id;
 
 if ($entity->save()) {

@@ -171,6 +171,7 @@ function egallery_item_upload(\Elgg\Event $event) {
 
         // only the original has the EXIF data, so read it before resizing
         GeoLocation::saveFromFile($fh, $source);
+        \Egallery\TakenDate::saveFromFile($fh, $source);
     
         $icon_sizes = elgg_get_config('gallery_item_sizes'); 
         foreach ($icon_sizes as $name => $size_info) {   
@@ -307,7 +308,7 @@ function egallery_map_photos(\Elgg\Event $event) {
     }
 
     $photos = $event->getValue();
-    foreach ($gallery->getGalleryImages() as $item) {
+    foreach ($gallery->getGalleryImages(0, EntityGallery::SORT_NEWEST) as $item) {
         $lat = $item->{'geo:lat'};
         $long = $item->{'geo:long'};
         $located = is_numeric($lat) && is_numeric($long);

@@ -97,5 +97,13 @@ if ($show_icons) {
     $item .= elgg_format_element('div', ['class' => 'elgg-egallery-item-icons'], $icons);
 }
 
+if (elgg_extract('selectable', $vars, false) && $file->canDelete()) {
+    $item .= elgg_format_element('label', ['class' => 'elgg-egallery-item-select', 'title' => elgg_echo('egallery:items:select')], elgg_format_element('input', [
+        'type' => 'checkbox',
+        'class' => 'egallery-select-item',
+        'value' => $file->guid,
+    ]));
+}
+
 echo $item;
 

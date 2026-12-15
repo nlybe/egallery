@@ -105,5 +105,28 @@ return [
     'egallery:item:position:saved' => "Η θέση της φωτογραφίας αποθηκεύτηκε",
     'egallery:item:position:removed' => "Η φωτογραφία αφαιρέθηκε από τον χάρτη",
     'egallery:item:position:invalid' => "Η θέση της φωτογραφίας δεν είναι έγκυρη",
-];
 
+    // ταξινόμηση φωτογραφιών
+    'egallery:sort:label' => 'Ταξινόμηση φωτογραφιών:',
+    'egallery:sort:newest' => 'Πρώτες οι νεότερες',
+    'egallery:sort:oldest' => 'Πρώτες οι παλαιότερες',
+    'egallery:sort:title_asc' => 'Τίτλος Α-Ω',
+    'egallery:sort:title_desc' => 'Τίτλος Ω-Α',
+
+    'egallery:sort:taken' => 'Ημερομηνία λήψης',
+    'egallery:sort:custom' => 'Προσαρμοσμένη σειρά',
+    'egallery:items:select' => 'Επιλογή φωτογραφίας',
+    'egallery:items:select_all' => 'Επιλογή όλων',
+    'egallery:items:delete_selected' => 'Διαγραφή επιλεγμένων',
+    'egallery:items:delete:confirm' => 'Διαγραφή των επιλεγμένων φωτογραφιών; Η ενέργεια δεν αναιρείται.',
+    'egallery:items:delete:none' => 'Δεν επιλέχθηκε καμία φωτογραφία',
+    'egallery:items:delete:success' => 'Διαγράφηκαν %s φωτογραφίες',
+    'egallery:items:delete:partial' => 'Δεν ήταν δυνατή η διαγραφή %s.',
+    'egallery:items:delete:failed' => 'Δεν είναι δυνατή η διαγραφή των επιλεγμένων φωτογραφιών',
+    'egallery:sort:custom:help' => 'Σύρετε τις φωτογραφίες για να αλλάξετε τη σειρά τους.',
+    'egallery:sort:default' => 'Προεπιλεγμένη σειρά φωτογραφιών',
+    'egallery:sort:default:help' => 'Η σειρά με την οποία βλέπουν οι επισκέπτες τις φωτογραφίες. Μπορούν να επιλέξουν άλλη στη σελίδα της γκαλερί. Την προσαρμοσμένη σειρά τη ορίζετε σέρνοντας τις φωτογραφίες στη σελίδα της γκαλερί.',
+
+    'egallery:upgrade:2026121500:title' => 'Ανάγνωση ημερομηνιών φωτογραφιών',
+    'egallery:upgrade:2026121500:description' => 'Αποθηκεύει την ημερομηνία λήψης των ήδη ανεβασμένων φωτογραφιών, ώστε να ταξινομούνται με βάση αυτήν.',
+];

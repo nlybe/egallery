@@ -129,5 +129,28 @@ return [
     'egallery:item:position:saved' => "The position of the photo was saved",
     'egallery:item:position:removed' => "The photo was removed from the map",
     'egallery:item:position:invalid' => "The position of the photo is not valid",
-];
 
+    // sorting photos
+    'egallery:sort:label' => 'Sort photos by:',
+    'egallery:sort:newest' => 'Newest first',
+    'egallery:sort:oldest' => 'Oldest first',
+    'egallery:sort:title_asc' => 'Title A-Z',
+    'egallery:sort:title_desc' => 'Title Z-A',
+
+    'egallery:sort:taken' => 'Date taken',
+    'egallery:sort:custom' => 'Custom order',
+    'egallery:items:select' => "Select this photo",
+    'egallery:items:select_all' => "Select all",
+    'egallery:items:delete_selected' => "Delete selected",
+    'egallery:items:delete:confirm' => "Delete the selected photos? This cannot be undone.",
+    'egallery:items:delete:none' => "No photos were selected",
+    'egallery:items:delete:success' => "%s photo(s) deleted",
+    'egallery:items:delete:partial' => "%s could not be deleted.",
+    'egallery:items:delete:failed' => "The selected photos cannot be deleted",
+    'egallery:sort:custom:help' => 'Drag the photos to change their order.',
+    'egallery:sort:default' => 'Default order of photos',
+    'egallery:sort:default:help' => 'The order in which visitors see the photos. They can choose another one on the gallery page. Custom order is set by dragging the photos on the gallery page.',
+
+    'egallery:upgrade:2026121500:title' => 'Read photo dates',
+    'egallery:upgrade:2026121500:description' => 'Saves the date taken of already uploaded photos, so as to sort them by it.',
+];
