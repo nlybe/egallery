@@ -108,6 +108,58 @@
     width: auto;
 }
 
+.egallery-bulk-edit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.egallery-bulk-edit input {
+    width: auto;
+}
+
+/* slideshow button of the popup: a round play/pause icon next to the close button */
+#colorbox #cboxSlideshow {
+    position: absolute;
+    top: 0;
+    bottom: auto;
+    right: 0;
+    margin: -15px 20px 0 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #000;
+    box-shadow: 0 0 0 2px #fff;
+    /* the text is only for screen readers */
+    font-size: 0;
+}
+
+#colorbox #cboxSlideshow::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    height: 10px;
+    box-sizing: border-box;
+}
+
+/* play */
+#colorbox.cboxSlideshow_off #cboxSlideshow::before {
+    left: 8px;
+    width: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid #fff;
+}
+
+/* pause */
+#colorbox.cboxSlideshow_on #cboxSlideshow::before {
+    left: 7px;
+    width: 8px;
+    border-left: 3px solid #fff;
+    border-right: 3px solid #fff;
+}
+
 .egallery-select-toolbar {
     display: flex;
     flex-wrap: wrap;

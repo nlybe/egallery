@@ -174,25 +174,12 @@ function egallery_item_upload(\Elgg\Event $event) {
         \Egallery\TakenDate::saveFromFile($fh, $source);
         \Egallery\CameraInfo::saveFromFile($fh, $source);
     
-        $icon_sizes = elgg_get_config('gallery_item_sizes'); 
-        foreach ($icon_sizes as $name => $size_info) {   
-            try {
-                $fh->setFilename("gallery_item/".$file->getGUID()."_".$name.".jpg");
-                // touch file location in order to create the file
-                $fh->open('write');
-                $fh->close();
-
-                $resized = elgg_save_resized_image($source, $fh->getFilenameOnFilestore(), [
-                    'w' => $size_info['w'], 
-                    'h' => $size_info['h'], 
-                    'square' => $size_info['square'], 
-                    'upscale' => $size_info['upscale']
-                ]);
-            } catch (Exception $e) {
-                if ($fh->exists()) {
-                    $fh->delete();
-                }
-            }        
+        try {
+            \Egallery\Derivatives::create($fh, $source);
+        } catch (Exception $e) {
+            if ($fh->exists()) {
+                $fh->delete();
+            }
         }
     });        
 

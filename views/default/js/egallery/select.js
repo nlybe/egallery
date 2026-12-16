@@ -4,6 +4,8 @@ define(['jquery', 'elgg/Ajax'], function ($, Ajax) {
     var $all = $toolbar.find('.egallery-select-all');
     var $button = $toolbar.find('.egallery-delete-selected');
     var $accessButton = $toolbar.find('.egallery-change-access');
+    var $editButton = $toolbar.find('.egallery-bulk-apply');
+    var $buttons = $button.add($accessButton).add($editButton);
     var $count = $toolbar.find('.egallery-selected-count');
     var ajax = new Ajax();
 
@@ -20,7 +22,7 @@ define(['jquery', 'elgg/Ajax'], function ($, Ajax) {
     function refresh() {
         var total = $list.find('.egallery-select-item').length;
         var n = checked().length;
-        $button.add($accessButton).prop('disabled', n === 0);
+        $buttons.prop('disabled', n === 0);
         $count.text(n ? '(' + n + ')' : '');
         $all.prop('checked', total > 0 && n === total);
     }
@@ -39,7 +41,7 @@ define(['jquery', 'elgg/Ajax'], function ($, Ajax) {
             return;
         }
 
-        $button.add($accessButton).prop('disabled', true);
+        $buttons.prop('disabled', true);
         ajax.action('egallery/gallery_items_delete', {
             data: {
                 guid: $toolbar.data('galleryGuid'),
@@ -58,13 +60,34 @@ define(['jquery', 'elgg/Ajax'], function ($, Ajax) {
             return;
         }
 
-        $button.add($accessButton).prop('disabled', true);
+        $buttons.prop('disabled', true);
         ajax.action('egallery/gallery_items_access', {
             data: {
                 guid: $toolbar.data('galleryGuid'),
                 guids: guids,
                 access_id: $toolbar.find('.egallery-access').val()
             }
+        }).always(refresh);
+    });
+
+    $editButton.on('click', function () {
+        var guids = selectedGuids();
+        var $fields = $toolbar.find('.egallery-credit, .egallery-tags');
+        if (!guids.length) {
+            return;
+        }
+
+        $buttons.prop('disabled', true);
+        ajax.action('egallery/gallery_items_edit', {
+            data: {
+                guid: $toolbar.data('galleryGuid'),
+                guids: guids,
+                credit: $toolbar.find('.egallery-credit').val(),
+                tags: $toolbar.find('.egallery-tags').val()
+            }
+        }).done(function () {
+            // keep what was typed when nothing was saved
+            $fields.val('');
         }).always(refresh);
     });
 

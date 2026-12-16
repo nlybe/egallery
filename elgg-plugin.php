@@ -60,6 +60,7 @@ return [
         'egallery/gallery_item_order' => [],
         'egallery/gallery_items_delete' => [],
         'egallery/gallery_items_access' => [],
+        'egallery/gallery_items_edit' => [],
     ],
 	'routes' => [
         'edit:object:entity_gallery' => [
@@ -182,6 +183,7 @@ return [
 		\Egallery\Upgrades\ReadPhotoLocations::class,
 		\Egallery\Upgrades\ReadPhotoDates::class,
 		\Egallery\Upgrades\ReadPhotoCameraInfo::class,
+		\Egallery\Upgrades\FixPhotoOrientation::class,
 	],
 ];
 

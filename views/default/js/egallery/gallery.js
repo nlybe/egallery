@@ -3,9 +3,16 @@ define(function(require) {
     var $ = require('jquery');
     
     var lightbox = require('elgg/lightbox');
+    var i18n = require('elgg/i18n');
 
     var options = {
         photo: true,
+        // a button for it is shown when there are at least two photos
+        slideshow: true,
+        slideshowAuto: false,
+        slideshowSpeed: 4000,
+        slideshowStart: i18n.echo('egallery:slideshow:start'),
+        slideshowStop: i18n.echo('egallery:slideshow:stop'),
     };
 
     lightbox.bind('a[rel="showcase-gallery"]', options, false); 

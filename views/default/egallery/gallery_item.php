@@ -21,16 +21,29 @@ $thumb_url = elgg_get_site_url() . "egallery/item/{$file->getGUID()}/{$thumb_siz
 $full_url = elgg_get_site_url() . "egallery/item/{$file->getGUID()}/master/" . md5($file->time_created) . '.jpg';
 $original_url = elgg_get_site_url() . "egallery/item/{$file->getGUID()}/original/" . md5($file->time_created) . '.jpg';
 
+$img = [
+    'src' => $thumb_url,
+    'alt' => $file->getAltText(),
+];
+if ($thumb_size !== 'master') {
+    // the large image of the photo page is visible at once, so it is not deferred
+    $img['loading'] = 'lazy';
+
+    // the space of square thumbnails is kept before they are loaded
+    $size = elgg_get_config('gallery_item_sizes')[$thumb_size] ?? null;
+    if ($size && $size['square']) {
+        $img['width'] = $size['w'];
+        $img['height'] = $size['h'];
+    }
+}
+
 $item .= elgg_view('output/url', [
     'class' => 'elgg-showcase-screenshot elgg-photo '.$item_class,
     'href' => $full_url,
     'rel' => 'showcase-gallery',
     'data-alt' => $file->getAltText(),
     'title' => $file->description?$file->getDescription():$file->title,
-    'text' => elgg_view('output/img', [
-        'src' => $thumb_url,
-        'alt' => $file->getAltText(),
-    ]),
+    'text' => elgg_view('output/img', $img),
 ]);
 
 if ($caption_view) {

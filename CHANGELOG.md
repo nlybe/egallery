@@ -17,6 +17,10 @@ Integration with [sharemaps](https://github.com/nlybe/Elgg-Sharemaps) plugin, so
 - Add sorting of the photos of a gallery: newest, oldest, date taken, title A-Z, title Z-A and custom order
 - Added mass photos deletion on gallery
 - Change who can see several selected photos of a gallery at once
+- Set the credit and add tags to several selected photos at once
+- Load thumbnails lazily
+- Show photos with an EXIF orientation upright, and add the "Fix photo orientation" upgrade for photos uploaded before
+- Add a slideshow button to the popup view
 
 ## 5.5.2 (Aug 2023)
 

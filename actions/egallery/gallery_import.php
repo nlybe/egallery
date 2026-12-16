@@ -73,25 +73,12 @@ if (is_array($images) && sizeof($images) > 0) {
             \Egallery\TakenDate::saveFromFile($file, $image->getFilenameOnFilestore());
             \Egallery\CameraInfo::saveFromFile($file, $image->getFilenameOnFilestore());
 
-            $icon_sizes = elgg_get_config('gallery_item_sizes'); 
-            foreach ($icon_sizes as $name => $size_info) {   
-                try {
-                    $file->setFilename("gallery_item/".$file->getGUID()."_".$name.".jpg");
-                    // touch file location in order to create the file
-                    $file->open('write');
-                    $file->close();
-
-                    $resized = elgg_save_resized_image($filestorename, $file->getFilenameOnFilestore(), [
-                        'w' => $size_info['w'], 
-                        'h' => $size_info['h'], 
-                        'square' => $size_info['square'], 
-                        'upscale' => $size_info['upscale']
-                    ]);
-                } catch (Exception $e) {
-                    if ($file->exists()) {
-                        $file->delete();
-                    }
-                }        
+            try {
+                \Egallery\Derivatives::create($file, $filestorename);
+            } catch (Exception $e) {
+                if ($file->exists()) {
+                    $file->delete();
+                }
             }
         }
 

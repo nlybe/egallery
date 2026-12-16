@@ -60,6 +60,19 @@ if (elgg_extract('selectable', $vars, false)) {
                 elgg_format_element('div', ['class' => 'egallery-access-change'], 
                     elgg_format_element('span', [], elgg_echo('access') . ':') . $access .
                     elgg_format_element('button', ['type' => 'button', 'class' => 'elgg-button elgg-button-action egallery-change-access', 'disabled' => true], elgg_echo('egallery:items:access:apply'))
+                ) .
+                elgg_format_element('div', ['class' => 'egallery-bulk-edit'],
+                    elgg_view('input/text', [
+                        'class' => 'egallery-credit',
+                        'placeholder' => elgg_echo('egallery:item:add:credit'),
+                        'aria-label' => elgg_echo('egallery:item:add:credit'),
+                    ]) .
+                    elgg_view('input/text', [
+                        'class' => 'egallery-tags',
+                        'placeholder' => elgg_echo('egallery:items:edit:tags'),
+                        'aria-label' => elgg_echo('egallery:items:edit:tags'),
+                    ]) .
+                    elgg_format_element('button', ['type' => 'button', 'class' => 'elgg-button elgg-button-action egallery-bulk-apply', 'disabled' => true], elgg_echo('egallery:items:edit:apply'))
                 )
             );
             break;
