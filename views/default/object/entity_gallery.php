@@ -33,7 +33,7 @@ else {
             'title' => $entity->title,
             'text' => elgg_view('output/img', [
                 'src' => $thumb_url,
-                'alt' => $cover_image->title,
+                'alt' => $cover_image->getAltText(),
             ]),
         ]);    
     }

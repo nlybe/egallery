@@ -40,15 +40,27 @@ $toolbar = '';
 if (elgg_extract('selectable', $vars, false)) {
     foreach ($images as $image) {
         if ($image->canDelete()) {
-            // the owner can select photos and delete them in one go
+            // the owner can select photos, so as to delete them or change who can see them in one go
             elgg_require_js('egallery/select');
+            $access = elgg_view('input/access', [
+                'class' => 'egallery-access',
+                'aria-label' => elgg_echo('access'),
+                'value' => $egallery->access_id,
+                'entity_type' => 'object',
+                'entity_subtype' => \GalleryItem::SUBTYPE,
+                'container_guid' => $egallery->guid,
+            ]);
             $toolbar = elgg_format_element('div', [
                 'class' => 'egallery-select-toolbar',
-                'data-confirm' => elgg_echo('egallery:items:delete:confirm'),
+                'data-delete-message' => elgg_echo('egallery:items:delete:confirm'),
                 'data-gallery-guid' => $egallery->guid,
             ], 
                 elgg_format_element('label', [], elgg_format_element('input', ['type' => 'checkbox', 'class' => 'egallery-select-all']) . ' ' . elgg_echo('egallery:items:select_all')) .
-                elgg_format_element('button', ['type' => 'button', 'class' => 'elgg-button elgg-button-delete egallery-delete-selected', 'disabled' => true], elgg_echo('egallery:items:delete_selected') . ' <span class="egallery-selected-count"></span>')
+                elgg_format_element('button', ['type' => 'button', 'class' => 'elgg-button elgg-button-delete egallery-delete-selected', 'disabled' => true], elgg_echo('egallery:items:delete_selected') . ' <span class="egallery-selected-count"></span>') .
+                elgg_format_element('div', ['class' => 'egallery-access-change'], 
+                    elgg_format_element('span', [], elgg_echo('access') . ':') . $access .
+                    elgg_format_element('button', ['type' => 'button', 'class' => 'elgg-button elgg-button-action egallery-change-access', 'disabled' => true], elgg_echo('egallery:items:access:apply'))
+                )
             );
             break;
         }

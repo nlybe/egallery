@@ -8,6 +8,8 @@
 $title = get_input("title");
 $description = nl2br(get_input('description'));
 $url = get_input("url");
+$alt_text = trim((string) get_input("alt_text"));
+$credit = trim((string) get_input("credit"));
 $tags = get_input("tags");
 $access_id = (int) get_input("access_id");
 $guid = (int) get_input('guid');
@@ -56,6 +58,8 @@ $tagarray = elgg_string_to_array($tags);
 $entity->title = $title;
 $entity->description = $description;
 $entity->url = $url;
+$entity->alt_text = $alt_text;
+$entity->credit = $credit;
 $entity->tags = $tagarray;
 $entity->container_guid = $container_guid;
 $entity->access_id = $access_id;

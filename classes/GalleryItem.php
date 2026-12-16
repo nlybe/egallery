@@ -46,6 +46,15 @@ class GalleryItem extends ElggFile {
     }
 
     /**
+     * Get the alternative text of the image, which falls back to the title
+     * 
+     * @return string
+     */
+    public function getAltText(): string {
+        return (string) ($this->alt_text ?: $this->title);
+    }
+
+    /**
      * Get image description
      * 
      * @return boolean

@@ -20,5 +20,4 @@ composer require nlybe/egallery
 
 ## Future Improvements
 
-- Add mass photos deletion
-- Enrich images features
+- Read the position of photos from GPX tracks by their date taken

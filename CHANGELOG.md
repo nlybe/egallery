@@ -8,10 +8,15 @@ Integration with [sharemaps](https://github.com/nlybe/Elgg-Sharemaps) plugin, so
 - Answer the sharemaps "map_photos" event with the located photos, with setting "Show photos on maps" to turn it off
 - Only the owner of a map (and admins) can add a gallery or photos to it
 - Fix the upload handler failing on refused or failed uploads
+- Read the camera, lens, focal length, aperture, exposure and ISO from the EXIF data at upload and tidypics import, and show them with the date taken on the photo page
+- Add a gallery setting to show or hide the date taken and camera data of its photos
+- Add the "Read photo camera data" upgrade for photos uploaded before
+- Add alternative text and photographer credit to photos; the alternative text is used as the image alt, falling back to the title, also on the image of the popup view
 - Add English and Greek strings
 - Add selecting several photos of a gallery and deleting them with one click
 - Add sorting of the photos of a gallery: newest, oldest, date taken, title A-Z, title Z-A and custom order
 - Added mass photos deletion on gallery
+- Change who can see several selected photos of a gallery at once
 
 ## 5.5.2 (Aug 2023)
 

@@ -172,6 +172,7 @@ function egallery_item_upload(\Elgg\Event $event) {
         // only the original has the EXIF data, so read it before resizing
         GeoLocation::saveFromFile($fh, $source);
         \Egallery\TakenDate::saveFromFile($fh, $source);
+        \Egallery\CameraInfo::saveFromFile($fh, $source);
     
         $icon_sizes = elgg_get_config('gallery_item_sizes'); 
         foreach ($icon_sizes as $name => $size_info) {   

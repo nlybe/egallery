@@ -25,10 +25,11 @@ $item .= elgg_view('output/url', [
     'class' => 'elgg-showcase-screenshot elgg-photo '.$item_class,
     'href' => $full_url,
     'rel' => 'showcase-gallery',
+    'data-alt' => $file->getAltText(),
     'title' => $file->description?$file->getDescription():$file->title,
     'text' => elgg_view('output/img', [
         'src' => $thumb_url,
-        'alt' => $file->title,
+        'alt' => $file->getAltText(),
     ]),
 ]);
 

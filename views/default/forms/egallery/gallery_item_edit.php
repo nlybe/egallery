@@ -13,6 +13,8 @@ $tags = elgg_extract('tags', $vars, '');
 $access_id = elgg_extract('access_id', $vars, elgg_get_default_access());
 $container_guid = elgg_extract('container_guid', $vars);
 $guid = elgg_extract('guid', $vars, null);
+$alt_text = elgg_extract('alt_text', $vars, '');
+$credit = elgg_extract('credit', $vars, '');
 
 if ($description) {
     $description = str_replace('<br />','',$description);
@@ -38,6 +40,22 @@ if (EgalleryOptions::displayImageDescription()) {
         '#help' => elgg_echo('egallery:item:add:description:help'),
     ]);
 }
+
+echo elgg_view_field([
+    '#type' => 'text',
+    'name' => 'alt_text',
+    'value' => $alt_text,
+    '#label' => elgg_echo('egallery:item:add:alt_text'),
+    '#help' => elgg_echo('egallery:item:add:alt_text:help'),
+]);
+
+echo elgg_view_field([
+    '#type' => 'text',
+    'name' => 'credit',
+    'value' => $credit,
+    '#label' => elgg_echo('egallery:item:add:credit'),
+    '#help' => elgg_echo('egallery:item:add:credit:help'),
+]);
 
 if (EgalleryOptions::displayImageURL()) {
     echo elgg_view_field([

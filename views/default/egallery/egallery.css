@@ -98,6 +98,16 @@
     cursor: move;
 }
 
+.egallery-access-change {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.egallery-access-change select {
+    width: auto;
+}
+
 .egallery-select-toolbar {
     display: flex;
     flex-wrap: wrap;
