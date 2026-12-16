@@ -45,17 +45,7 @@ class ReadPhotoLocations extends AsynchronousUpgrade {
         ]));
 
         foreach ($items as $item) {
-            // the filename of an item points to one of its resized copies,
-            // so the path of the original is built again
-            $original = new \ElggFile();
-            $original->owner_guid = $item->owner_guid;
-            $original->setFilename(elgg_strtolower("{$item->filestore_prefix}/{$item->upload_time}{$item->originalfilename}"));
-            // tidypics imports have no filestore_prefix metadata
-            if (!$item->filestore_prefix) {
-                $original->setFilename(elgg_strtolower("gallery_item/{$item->originalfilename}"));
-            }
-
-            $this->readItem($item, $original->getFilenameOnFilestore());
+            $this->readItem($item, $item->getOriginalPath());
             $result->addSuccesses();
         }
 

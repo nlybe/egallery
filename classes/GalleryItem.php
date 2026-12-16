@@ -55,6 +55,32 @@ class GalleryItem extends ElggFile {
     }
 
     /**
+     * URL of one of the resized copies of the image
+     * 
+     * @param string $size one of the gallery item sizes
+     * @return string
+     */
+    public function getImageURL(string $size): string {
+        return elgg_get_site_url() . "egallery/item/{$this->guid}/{$size}/" . md5($this->time_created . $this->derivatives_time) . '.jpg';
+    }
+
+    /**
+     * Path of the original upload. The filename of an item points to one of its resized copies
+     * 
+     * @return string
+     */
+    public function getOriginalPath(): string {
+        $file = new \ElggFile();
+        $file->owner_guid = $this->owner_guid;
+        // tidypics imports have no filestore_prefix metadata
+        $file->setFilename($this->filestore_prefix
+            ? elgg_strtolower("{$this->filestore_prefix}/{$this->upload_time}{$this->originalfilename}")
+            : elgg_strtolower("gallery_item/{$this->originalfilename}"));
+
+        return $file->getFilenameOnFilestore();
+    }
+
+    /**
      * Get image description
      * 
      * @return boolean

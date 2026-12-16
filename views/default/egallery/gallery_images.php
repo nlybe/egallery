@@ -50,6 +50,16 @@ if (elgg_extract('selectable', $vars, false)) {
                 'entity_subtype' => \GalleryItem::SUBTYPE,
                 'container_guid' => $egallery->guid,
             ]);
+            // offered when a watermark is set, or has to be removed
+            $watermark_button = '';
+            $has_watermark = \Egallery\Watermark::getText() !== '';
+            foreach ($images as $photo) {
+                $has_watermark = $has_watermark || $photo->watermarked;
+            }
+            if ($has_watermark) {
+                $watermark_button = elgg_format_element('button', ['type' => 'button', 'class' => 'elgg-button elgg-button-action egallery-watermark', 'disabled' => true], elgg_echo('egallery:items:watermark:apply'));
+            }
+
             $toolbar = elgg_format_element('div', [
                 'class' => 'egallery-select-toolbar',
                 'data-delete-message' => elgg_echo('egallery:items:delete:confirm'),
@@ -73,7 +83,8 @@ if (elgg_extract('selectable', $vars, false)) {
                         'aria-label' => elgg_echo('egallery:items:edit:tags'),
                     ]) .
                     elgg_format_element('button', ['type' => 'button', 'class' => 'elgg-button elgg-button-action egallery-bulk-apply', 'disabled' => true], elgg_echo('egallery:items:edit:apply'))
-                )
+                ) .
+                $watermark_button
             );
             break;
         }

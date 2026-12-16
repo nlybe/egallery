@@ -21,6 +21,8 @@ Integration with [sharemaps](https://github.com/nlybe/Elgg-Sharemaps) plugin, so
 - Load thumbnails lazily
 - Show photos with an EXIF orientation upright, and add the "Fix photo orientation" upgrade for photos uploaded before
 - Add a slideshow button to the popup view
+- Filter the photos of a gallery by tag
+- Add a text watermark on the larger copies of photos, set in the plugin settings, and "Update watermark" for existing photos
 
 ## 5.5.2 (Aug 2023)
 

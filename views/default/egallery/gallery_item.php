@@ -17,9 +17,9 @@ if (!$file instanceof \GalleryItem) {
     return;
 }
     
-$thumb_url = elgg_get_site_url() . "egallery/item/{$file->getGUID()}/{$thumb_size}/" . md5($file->time_created) . '.jpg';
-$full_url = elgg_get_site_url() . "egallery/item/{$file->getGUID()}/master/" . md5($file->time_created) . '.jpg';
-$original_url = elgg_get_site_url() . "egallery/item/{$file->getGUID()}/original/" . md5($file->time_created) . '.jpg';
+$thumb_url = $file->getImageURL($thumb_size);
+$full_url = $file->getImageURL('master');
+$original_url = $file->getImageURL('original');
 
 $img = [
     'src' => $thumb_url,

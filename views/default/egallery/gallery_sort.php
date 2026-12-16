@@ -24,7 +24,7 @@ $links = [];
 foreach (EntityGallery::getSortOptions() as $option) {
     $links[] = elgg_view('output/url', [
         'text' => elgg_echo("egallery:sort:$option"),
-        'href' => elgg_http_add_url_query_elements($gallery->getURL(), ['sort' => $option === $default ? null : $option]),
+        'href' => elgg_http_add_url_query_elements($gallery->getURL(), ['sort' => $option === $default ? null : $option, 'tag' => elgg_extract('tag', $vars)]),
         'class' => $option === $current ? 'elgg-state elgg-state-selected' : '',
     ]);
 }

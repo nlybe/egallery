@@ -25,7 +25,7 @@ else {
         if ($full) {
             $cover_size = 'tiny';
         }
-        $thumb_url = elgg_get_site_url() . "egallery/item/{$cover_image->getGUID()}/small/" . md5($cover_image->time_created) . '.jpg';
+        $thumb_url = $cover_image->getImageURL('small');
         $owner_icon .= elgg_view('output/url', [
             'class' => 'elgg-showcase-screenshot-cover elgg-photo',
             'href' => $entity->getURL(),
@@ -82,8 +82,31 @@ if ($full && !elgg_in_context('gallery')) {
     $vars['thumb_size'] = 'medium';
     $vars['sort'] = $entity->resolveSort(get_input('sort'));
     $vars['selectable'] = true;
-    $vars['sortable'] = $entity->canEdit() && $vars['sort'] === EntityGallery::SORT_CUSTOM;
+
+    $images = $entity->getGalleryImages(0, $vars['sort']);
+    $tags = [];
+    foreach ($images as $image) {
+        foreach ((array) $image->tags as $image_tag) {
+            $tags[(string) $image_tag] = (string) $image_tag;
+        }
+    }
+    natcasesort($tags);
+    $tags = array_values($tags);
+
+    $tag = (string) get_input('tag');
+    $vars['tag'] = in_array($tag, $tags, true) ? $tag : null;
+    $vars['tags'] = $tags;
+    if ($vars['tag'] !== null) {
+        $images = array_values(array_filter($images, function ($image) use ($tag) {
+            return in_array($tag, array_map('strval', (array) $image->tags), true);
+        }));
+    }
+    $vars['images'] = $images;
+
+    // the order of only some of the photos cannot be saved
+    $vars['sortable'] = $entity->canEdit() && $vars['sort'] === EntityGallery::SORT_CUSTOM && $vars['tag'] === null;
     echo elgg_view('egallery/gallery_sort', $vars);
+    echo elgg_view('egallery/gallery_tags', $vars);
     echo elgg_view('egallery/gallery_images', $vars);
 
     // finally show the comments

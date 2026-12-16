@@ -61,6 +61,7 @@ return [
         'egallery/gallery_items_delete' => [],
         'egallery/gallery_items_access' => [],
         'egallery/gallery_items_edit' => [],
+        'egallery/gallery_items_rebuild' => [],
     ],
 	'routes' => [
         'edit:object:entity_gallery' => [
@@ -165,6 +166,7 @@ return [
 		'enable_tidypics_import' => 'no',
 		'tidypics_import_admin_only' => 'no',
 		'show_photos_on_maps' => 'yes',
+		'watermark_text' => '',
 	],
 	'widgets' => [
 		'entity_gallery' => [

@@ -75,6 +75,15 @@ echo elgg_view_field([
 
 
 
+// text to write on the photos
+echo elgg_view_field([
+    '#type' => 'text',
+    'name' => 'params[watermark_text]',
+    'value' => $plugin->watermark_text,
+    '#label' => elgg_echo('egallery:settings:watermark_text'),
+    '#help' => elgg_echo('egallery:settings:watermark_text:note'),
+]);
+
 $searchable = [];
 $registered = elgg_entity_types_with_capability('searchable');
 if ($registered) {

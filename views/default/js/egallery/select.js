@@ -1,11 +1,12 @@
-define(['jquery', 'elgg/Ajax'], function ($, Ajax) {
+define(['jquery', 'elgg/Ajax', 'elgg/system_messages', 'elgg/i18n'], function ($, Ajax, system_messages, i18n) {
     var $toolbar = $('.egallery-select-toolbar');
     var $list = $('ul.elgg-egallery');
     var $all = $toolbar.find('.egallery-select-all');
     var $button = $toolbar.find('.egallery-delete-selected');
     var $accessButton = $toolbar.find('.egallery-change-access');
     var $editButton = $toolbar.find('.egallery-bulk-apply');
-    var $buttons = $button.add($accessButton).add($editButton);
+    var $watermarkButton = $toolbar.find('.egallery-watermark');
+    var $buttons = $button.add($accessButton).add($editButton).add($watermarkButton);
     var $count = $toolbar.find('.egallery-selected-count');
     var ajax = new Ajax();
 
@@ -89,6 +90,43 @@ define(['jquery', 'elgg/Ajax'], function ($, Ajax) {
             // keep what was typed when nothing was saved
             $fields.val('');
         }).always(refresh);
+    });
+
+    $watermarkButton.on('click', function () {
+        var guids = selectedGuids();
+        if (!guids.length) {
+            return;
+        }
+
+        var changed = 0;
+        $buttons.prop('disabled', true);
+
+        // a few photos per request, as resizing is slow
+        (function next(start) {
+            if (start >= guids.length) {
+                system_messages.success(i18n.echo('egallery:items:watermark:success', [changed, guids.length]));
+                refresh();
+                return;
+            }
+
+            var sent = false;
+            ajax.action('egallery/gallery_items_rebuild', {
+                data: {
+                    guid: $toolbar.data('galleryGuid'),
+                    guids: guids.slice(start, start + 5)
+                }
+            }).done(function (output) {
+                sent = true;
+                changed += output.changed;
+            }).always(function () {
+                // after a failed request the error is already shown, so stop there
+                if (sent) {
+                    next(start + 5);
+                } else {
+                    refresh();
+                }
+            });
+        })(0);
     });
 
     refresh();

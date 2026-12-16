@@ -307,9 +307,6 @@ function egallery_map_photos(\Elgg\Event $event) {
             continue;
         }
 
-        $image_url = elgg_get_site_url() . "egallery/item/{$item->guid}";
-        $file = md5($item->time_created) . '.jpg';
-
         $photo = [
             'lat' => $located ? (float) $lat : null,
             'long' => $located ? (float) $long : null,
@@ -318,8 +315,8 @@ function egallery_map_photos(\Elgg\Event $event) {
             // same text and image as when a photo is opened from the gallery
             'caption' => html_entity_decode((string) ($item->description ? $item->getDescription() : $item->title), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
             'url' => $item->getURL(),
-            'thumb' => "{$image_url}/small/{$file}",
-            'preview' => "{$image_url}/master/{$file}",
+            'thumb' => $item->getImageURL('small'),
+            'preview' => $item->getImageURL('master'),
         ];
 
         if ($editable) {
