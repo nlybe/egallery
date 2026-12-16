@@ -132,6 +132,16 @@ return [
 				'egallery_gallery_owner_menu' => [],
 			],
 		],
+		'update:after' => [
+			'object' => [
+				'egallery_tighten_items_access' => [],
+			],
+		],
+		'delete' => [
+			'object' => [
+				'egallery_delete_item_files' => [],
+			],
+		],
 		'upload:after' => [
 			'dropzonejs_api' => [
 				'egallery_item_upload' => [],

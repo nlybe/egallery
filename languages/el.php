@@ -86,6 +86,7 @@ return [
     'egallery:item:delete:failed' => "Η φωτογραφία δεν μπορεί να διαγραφτεί",
     'egallery:item:save:success' => "Η φωτογραφία αποθηκεύτηκε επιτυχώς", 
     'egallery:item:save:failed' => "Η φωτογραφία δεν μπορεί να αποθηκευτεί", 
+    'egallery:item:upload:failed' => "Η φωτογραφία δεν μπόρεσε να υποστεί επεξεργασία και δεν προστέθηκε. Είναι εικόνα;",
     'egallery:invalid_item' => "Μη έγκυρη εγγραφή",
     'egallery:invalid_gallery' => "Μη έγκυρο άλμπουμ",
     'egallery:set_cover:success' => "Το εξώφυλλο αποθηκεύτηκε επιτυχώς", 

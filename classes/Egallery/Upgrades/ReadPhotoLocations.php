@@ -45,8 +45,13 @@ class ReadPhotoLocations extends AsynchronousUpgrade {
         ]));
 
         foreach ($items as $item) {
-            $this->readItem($item, $item->getOriginalPath());
-            $result->addSuccesses();
+            try {
+                $this->readItem($item, $item->getOriginalPath());
+                $result->addSuccesses();
+            } catch (\Exception $e) {
+                elgg_log($e->getMessage(), 'ERROR');
+                $result->addFailures();
+            }
         }
 
         return $result;

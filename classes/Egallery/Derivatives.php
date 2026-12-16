@@ -30,43 +30,72 @@ class Derivatives {
 
     /**
      * Write one copy of the photo for each of the gallery item sizes.
-     * The filename of the item points to the last copy afterwards
+     * The filename of the item points to the last copy afterwards.
+     * The existing copies are replaced only if all the new ones have been created
      *
      * @param \GalleryItem $item
      * @param string       $source file of the original upload, which is not changed
      *
      * @return void
+     * @throws \RuntimeException if a copy cannot be created
      */
     public static function create(\GalleryItem $item, string $source): void {
         // resizing drops the EXIF data, so the orientation has to be applied to the pixels first
         $rotated = self::isRotated($source) ? self::uprightCopy($source) : null;
         $watermark = Watermark::getText();
         $watermarked = false;
+        // temporary path => final path
+        $copies = [];
 
         try {
             foreach (elgg_get_config('gallery_item_sizes') as $name => $size_info) {
-                $item->setFilename("gallery_item/{$item->guid}_{$name}.jpg");
-                // touch file location in order to create the file
-                $item->open('write');
-                $item->close();
+                $filename = "gallery_item/{$item->guid}_{$name}.jpg";
 
-                elgg_save_resized_image($rotated ?? $source, $item->getFilenameOnFilestore(), [
+                $file = new \ElggFile();
+                $file->owner_guid = $item->owner_guid;
+                $file->setFilename($filename);
+                $final = $file->getFilenameOnFilestore();
+
+                $file->setFilename("gallery_item/{$item->guid}_{$name}.tmp.jpg");
+                // touch file location in order to create the file
+                $file->open('write');
+                $file->close();
+                $temp = $file->getFilenameOnFilestore();
+                $copies[$temp] = $final;
+
+                $resized = elgg_save_resized_image($rotated ?? $source, $temp, [
                     'w' => $size_info['w'],
                     'h' => $size_info['h'],
                     'square' => $size_info['square'],
                     'upscale' => $size_info['upscale'],
                 ]);
+                if (!$resized) {
+                    throw new \RuntimeException("Could not create the {$name} copy of gallery item {$item->guid}");
+                }
 
                 // thumbnails are too small for a watermark
                 if ($watermark !== '' && !$size_info['square']) {
-                    $watermarked = Watermark::apply($item->getFilenameOnFilestore(), $watermark) || $watermarked;
+                    $watermarked = Watermark::apply($temp, $watermark) || $watermarked;
                 }
             }
 
+            foreach ($copies as $temp => $final) {
+                if (!rename($temp, $final)) {
+                    throw new \RuntimeException("Could not save {$final}");
+                }
+            }
+
+            $item->setFilename($filename);
             $item->watermarked = $watermarked ? 1 : null;
             // part of the URL of the copies, so as browsers do not keep showing the old ones
             $item->derivatives_time = time();
         } finally {
+            // left only after a failure
+            foreach (array_keys($copies) as $temp) {
+                if (is_file($temp)) {
+                    @unlink($temp);
+                }
+            }
             if ($rotated !== null) {
                 @unlink($rotated);
             }

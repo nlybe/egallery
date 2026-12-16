@@ -32,7 +32,7 @@ if ($full && !elgg_in_context('gallery')) {
     }
     // the owner of the gallery can hide the data which was read from the photos
     $gallery = $entity->getContainerEntity();
-    if (!$gallery instanceof \EntityGallery || $gallery->show_exif !== 'no') {
+    if ($gallery instanceof \EntityGallery && $gallery->show_exif !== 'no') {
         if ($entity->taken_time) {
             // EXIF dates have no time zone and are saved as UTC, so they are shown as they are
             $details[elgg_echo('egallery:exif:taken')] = gmdate('Y-m-d H:i', (int) $entity->taken_time);

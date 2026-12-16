@@ -240,28 +240,43 @@ class EntityGallery extends ElggObject {
     }
 
     /**
-     * Delete the entity and all items copies
-     * 
-     * @return boolean
+     * After the gallery became less open, do the same to its photos which can still be seen by more people.
+     * The access of a photo is never widened
+     *
+     * @param int $old_access_id access of the gallery before the change
+     * @return void
      */
-    public function delete(bool $recursive = true): bool {
-        if (!$this->canDelete()) {
-			return false;
-		}
-
-        $images = $this->getGalleryImages();
-        if ($images && is_array($images)) {
-            foreach ($images as $im) {
-                $im->delete();
-            }
+    public function tightenItemsAccess(int $old_access_id): void {
+        $new = (int) $this->access_id;
+        if ($new === $old_access_id || $new === ACCESS_PUBLIC) {
+            return;
         }
 
-        // finally delete the gallery
-        if (!parent::delete()) {
-            return false;
-        } 
-        
-        return true;
+        // also the photos which the current user cannot see or edit, e.g. those of others in a group gallery
+        elgg_call(ELGG_IGNORE_ACCESS | ELGG_SHOW_DISABLED_ENTITIES, function() use ($old_access_id, $new) {
+            $items = elgg_get_entities([
+                'type' => 'object',
+                'subtype' => GalleryItem::SUBTYPE,
+                'container_guid' => $this->guid,
+                'limit' => false,
+                'batch' => true,
+            ]);
+
+            foreach ($items as $item) {
+                $access = (int) $item->access_id;
+                // access lists, e.g. of friends or group members, only have logged in users
+                if ($access === $new || $access === ACCESS_PRIVATE || ($new === ACCESS_LOGGED_IN && $access !== ACCESS_PUBLIC)) {
+                    continue;
+                }
+
+                $follows = $access === $old_access_id
+                    || $access === ACCESS_PUBLIC
+                    || $access === ACCESS_LOGGED_IN;
+                // another access list may have people who are not in the new one, and the other way round
+                $item->access_id = $follows ? $new : ACCESS_PRIVATE;
+                $item->save();
+            }
+        });
     }
 
 	/**

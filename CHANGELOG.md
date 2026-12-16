@@ -23,6 +23,11 @@ Integration with [sharemaps](https://github.com/nlybe/Elgg-Sharemaps) plugin, so
 - Add a slideshow button to the popup view
 - Filter the photos of a gallery by tag
 - Add a text watermark on the larger copies of photos, set in the plugin settings, and "Update watermark" for existing photos
+- Restrict the photos too when the access of their gallery is restricted
+- Do not let proxies cache photos which are not public
+- Remove the files of photos also when their gallery, group or other container is deleted
+- Keep the existing copies of a photo when resizing fails, and remove uploads which cannot be resized
+- Fix the "show description" setting appearing enabled when it is disabled
 
 ## 5.5.2 (Aug 2023)
 

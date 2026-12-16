@@ -45,7 +45,6 @@ $images = elgg_get_entities([
 $i = 0;
 if (is_array($images) && sizeof($images) > 0) {
     foreach ($images as $image) {
-        $i++;
         $pieces = explode("/", $image->getFilename());
 
         $file = new GalleryItem;
@@ -75,7 +74,9 @@ if (is_array($images) && sizeof($images) > 0) {
 
             try {
                 \Egallery\Derivatives::create($file, $filestorename);
+                $i++;
             } catch (Exception $e) {
+                elgg_log($e->getMessage(), 'ERROR');
                 if ($file->exists()) {
                     $file->delete();
                 }

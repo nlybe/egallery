@@ -159,7 +159,7 @@ function egallery_item_upload(\Elgg\Event $event) {
         return $return;
     }
 
-    return elgg_call(ELGG_IGNORE_ACCESS, function() use ($file) {
+    $created = elgg_call(ELGG_IGNORE_ACCESS, function() use ($file) {
         $fh = get_entity($file->getGUID());
         $container = $fh->getContainerentity();   
         $pieces = explode(".", $fh->getFilename());
@@ -177,13 +177,56 @@ function egallery_item_upload(\Elgg\Event $event) {
         try {
             \Egallery\Derivatives::create($fh, $source);
         } catch (Exception $e) {
-            if ($fh->exists()) {
-                $fh->delete();
-            }
+            elgg_log($e->getMessage(), 'ERROR');
+            $fh->delete();
+            return false;
         }
+
+        return true;
     });        
 
+    // e.g. the file is not an image
+    if (!$created) {
+        $return['success'] = false;
+        $return['guid'] = false;
+        $return['messages'][] = elgg_echo('egallery:item:upload:failed');
+    }
+
     return $return;
+}
+
+/**
+ * Do not let the photos of a gallery be seen by more people than the gallery, after its access changed
+ *
+ * @param \Elgg\Event $event 'update:after', 'object'
+ *
+ * @return void
+ */
+function egallery_tighten_items_access(\Elgg\Event $event) {
+    $entity = $event->getObject();
+    if (!$entity instanceof \EntityGallery) {
+        return;
+    }
+
+    $original = $entity->getOriginalAttributes();
+    if (array_key_exists('access_id', $original)) {
+        $entity->tightenItemsAccess((int) $original['access_id']);
+    }
+}
+
+/**
+ * Remove the files of a photo which is deleted. Used instead of GalleryItem::delete(), 
+ * which is not called when a gallery, group or other container is deleted
+ *
+ * @param \Elgg\Event $event 'delete', 'object'
+ *
+ * @return void
+ */
+function egallery_delete_item_files(\Elgg\Event $event) {
+    $entity = $event->getObject();
+    if ($entity instanceof \GalleryItem) {
+        $entity->deleteFiles();
+    }
 }
 
 /**

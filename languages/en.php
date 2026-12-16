@@ -86,6 +86,7 @@ return [
     'egallery:item:delete:failed' => "Gallery item cannot be deleted",
     'egallery:item:save:success' => "Gallery item was successfully saved", 
     'egallery:item:save:failed' => "Gallery item cannot be saved", 
+    'egallery:item:upload:failed' => "The photo could not be processed and was not added. Is it an image?",
     'egallery:invalid_item' => "Invalid item entity",
     'egallery:invalid_gallery' => "Invalid gallery entity",
     'egallery:set_cover:success' => "Gallery cover was successfully set", 

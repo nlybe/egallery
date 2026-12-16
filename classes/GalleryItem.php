@@ -94,36 +94,70 @@ class GalleryItem extends ElggFile {
     }
 
     /**
-     * Delete the entity and item copies
+     * Delete the entity. Its files are removed on the 'delete' event, see deleteFiles()
      * 
      * @return boolean
      */
     public function delete(bool $recursive = true): bool {
-        if (!$this->canDelete()) {
-			return false;
-		}
+        // ElggFile::delete() would remove the original even if another photo uses it
+        return \ElggEntity::delete($recursive);
+    }
 
-        $guid = $this->getGUID();
-        $owner_guid = $this->owner_guid;
-        $icon_sizes = elgg_get_config('gallery_item_sizes'); 
-        foreach ($icon_sizes as $name => $size_info) {
-            $file = new ElggFile();
-            $file->owner_guid = $owner_guid;
-            $file->setFilename("gallery_item/".$guid."_".$name.".jpg");
-            $filepath = $file->getFilenameOnFilestore();
-            
+    /**
+     * Remove the resized copies and the original from the filestore
+     * 
+     * @return void
+     */
+    public function deleteFiles(): void {
+        foreach (array_keys(elgg_get_config('gallery_item_sizes')) as $name) {
+            $file = new \ElggFile();
+            $file->owner_guid = $this->owner_guid;
+            $file->setFilename("gallery_item/{$this->guid}_{$name}.jpg");
+
             if (!$file->delete()) {
-                elgg_log("Gallery item remove failed. Remove $filepath manually, please.", 'WARNING');
+                elgg_log("Gallery item remove failed. Remove {$file->getFilenameOnFilestore()} manually, please.", 'WARNING');
             }
         }
 
-        // finally delete the original file
-        $this->setFilename(elgg_strtolower("$this->filestore_prefix/{$this->upload_time}{$this->originalfilename}"));
-        if (!parent::delete()) {
+        if (!$this->originalfilename) {
+            return;
+        }
+
+        $path = $this->getOriginalPath();
+        if (is_file($path) && !$this->isOriginalShared($path) && !unlink($path)) {
+            elgg_log("Gallery item remove failed. Remove {$path} manually, please.", 'WARNING');
+        }
+    }
+
+    /**
+     * Is the original also used by another photo? Files with the same name can overwrite each other
+     * 
+     * @param string $path of the original
+     * @return bool
+     */
+    protected function isOriginalShared(string $path): bool {
+        return elgg_call(ELGG_IGNORE_ACCESS | ELGG_SHOW_DISABLED_ENTITIES, function() use ($path) {
+            $items = elgg_get_entities([
+                'type' => 'object',
+                'subtype' => self::SUBTYPE,
+                'owner_guid' => $this->owner_guid,
+                'metadata_name_value_pairs' => [
+                    'name' => 'originalfilename',
+                    'value' => $this->originalfilename,
+                    'case_sensitive' => false,
+                ],
+                'limit' => false,
+                'batch' => true,
+            ]);
+
+            foreach ($items as $item) {
+                if ($item->guid !== $this->guid && $item->getOriginalPath() === $path) {
+                    return true;
+                }
+            }
+
             return false;
-        } 
-        
-        return true;
-    } 
+        });
+    }
 
 }
