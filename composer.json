@@ -28,6 +28,6 @@
         "installer-name": "egallery"
     },
 	"conflict": {
-		"elgg/elgg": "<5.0"
+		"elgg/elgg": "<5.0 || >=6.0"
 	}
 }

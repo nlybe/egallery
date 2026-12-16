@@ -9,13 +9,31 @@ $title = get_input("title");
 $description = nl2br(get_input('description'));
 $tags = get_input("tags");
 $guid = (int) get_input('guid');
-$container_guid = get_input('container_guid', elgg_get_logged_in_user_guid());
+$container_guid = (int) get_input('container_guid');
 $comments_on = get_input("comments_on");
 $sort_default = get_input("sort_default");
 $show_exif = get_input("show_exif");
 
-// get the container entity
+// only an existing gallery can be edited
+$entity = null;
+if ($guid) {
+    $entity = get_entity($guid);
+    if (!$entity instanceof \EntityGallery) {
+        return elgg_error_response(elgg_echo('egallery:invalid_gallery'), REFERRER, ELGG_HTTP_NOT_FOUND);
+    }
+    if (!$entity->canEdit()) {
+        return elgg_error_response(elgg_echo('egallery:invalid_access'), REFERRER, ELGG_HTTP_FORBIDDEN);
+    }
+}
+
+// get the container entity, an existing gallery stays where it is if none is given
+if (!$container_guid) {
+    $container_guid = $entity ? $entity->container_guid : elgg_get_logged_in_user_guid();
+}
 $container = get_entity($container_guid);
+if (!$container && (!$entity || $entity->container_guid !== $container_guid)) {
+    return elgg_error_response(elgg_echo('egallery:invalid_access'), REFERRER, ELGG_HTTP_NOT_FOUND);
+}
 
 // get access id or assign according site default access and container
 $access_level = elgg_get_default_access();
@@ -31,33 +49,15 @@ if (!$title) {
 }
 
 $new_entity = false;
-if ($guid == 0) {
+if (!$entity) {
     $entity = new EntityGallery;
     $entity->container_guid = $container_guid;
-    
-    // if no title on new upload, grab filename
-    if (empty($title)) {
-        $container = get_entity($container_guid);
-        $title = EntityGallery::setGalleryTitle($container);
-    }
     $new_entity = true;
-} else {
-    $entity = get_entity($guid);
-    if (!$entity->canEdit()) {
-        return elgg_ok_response('', elgg_echo('egallery:invalid_access'), REFERRER);
-    }
-    
-    if (
-        $entity->container_guid !== (int) $container_guid
-        && !($container && $container->canWriteToContainer(0, 'object', EntityGallery::SUBTYPE))
-    ) {
-        return elgg_error_response(elgg_echo('egallery:invalid_access'));
-    }
-
-    if (!$title) {
-        // user blanked title, but we need one
-        $title = $entity->title;
-    }    
+} elseif (
+    $entity->container_guid !== $container_guid
+    && !$container->canWriteToContainer(0, 'object', EntityGallery::SUBTYPE)
+) {
+    return elgg_error_response(elgg_echo('egallery:invalid_access'), REFERRER, ELGG_HTTP_FORBIDDEN);
 }
 
 $entity->title = $title;

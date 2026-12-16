@@ -7,13 +7,16 @@
 use Elgg\Exceptions\Http\EntityNotFoundException;
 
 // get entity
-$guid = elgg_extract('guid', $vars, 0);
+$guid = (int) elgg_extract('guid', $vars, 0);
 $img = get_entity($guid);
 if (!$img instanceof \GalleryItem) {
     throw new EntityNotFoundException();
 }
 
-$size = elgg_extract('size', $vars, 'medium');
+$size = elgg_extract('size', $vars) ?: 'medium';
+if (!array_key_exists($size, elgg_get_config('gallery_item_sizes'))) {
+    throw new EntityNotFoundException();
+}
 $img->setFilename("gallery_item/".$img->getGUID() .'_'. $size . '.jpg');
 $filename = $img->getFilenameOnFilestore();
 
@@ -30,5 +33,4 @@ if ($filesize) {
     exit;
 }
 
-
-
+throw new EntityNotFoundException();

@@ -5,9 +5,13 @@
  */
 
 use Egallery\EgalleryOptions;
+use Elgg\Exceptions\Http\EntityNotFoundException;
 
-$guid = elgg_extract('guid', $vars, '');
+$guid = (int) elgg_extract('guid', $vars);
 $entity = get_entity($guid);
+if (!$entity instanceof \ElggEntity) {
+    throw new EntityNotFoundException();
+}
 
 if (!$entity->canEdit()) {
     echo elgg_format_element('div', ['class'=>'elgg-module elgg-module-error'], elgg_echo('egallery:import:tidypics:egallery:invalid_access')); 
@@ -29,6 +33,10 @@ else if ( $entity instanceof \ElggEntity ) {  // guid of ElggEntity so get it's 
 else {
     echo elgg_format_element('div', ['class'=>'elgg-module elgg-module-error'], elgg_echo('egallery:invalid')); 
     return;
+}
+
+if ($container instanceof \ElggGroup) {
+    elgg_group_tool_gatekeeper('entity_gallery', $container->guid);
 }
 
 $sub = $container->getSubtype();

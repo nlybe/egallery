@@ -72,12 +72,34 @@ class GalleryItem extends ElggFile {
     public function getOriginalPath(): string {
         $file = new \ElggFile();
         $file->owner_guid = $this->owner_guid;
-        // tidypics imports have no filestore_prefix metadata
+        if ($this->original_file) {
+            $file->setFilename($this->original_file);
+            return $file->getFilenameOnFilestore();
+        }
+
+        // older photos; tidypics imports have no filestore_prefix metadata
         $file->setFilename($this->filestore_prefix
             ? elgg_strtolower("{$this->filestore_prefix}/{$this->upload_time}{$this->originalfilename}")
             : elgg_strtolower("gallery_item/{$this->originalfilename}"));
 
         return $file->getFilenameOnFilestore();
+    }
+
+    /**
+     * Give the original a filename which no other photo has, so as files with the same name do not 
+     * overwrite each other. Has to be called before the original is written
+     * 
+     * @param string $originalfilename name of the uploaded or imported file
+     * @return void
+     */
+    public function setUniqueOriginalFile(string $originalfilename): void {
+        // long names are cut at the start, so as to keep the extension
+        if (strlen($originalfilename) > 100) {
+            $originalfilename = mb_strcut($originalfilename, strlen($originalfilename) - 100, null, 'UTF-8');
+        }
+
+        $this->original_file = elgg_strtolower('gallery_item/original_' . bin2hex(random_bytes(8)) . "_{$originalfilename}");
+        $this->setFilename($this->original_file);
     }
 
     /**

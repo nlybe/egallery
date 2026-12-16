@@ -105,7 +105,11 @@ function egallery_gallery_owner_menu(\Elgg\Event $event) {
             ]),
         ]);
     }
-    elseif ($entity instanceof \ElggGroup && EgalleryOptions::isEntityTypeGalleryEnabled('group')) {
+    elseif (
+        $entity instanceof \ElggGroup 
+        && EgalleryOptions::isEntityTypeGalleryEnabled('group')
+        && $entity->isToolEnabled('entity_gallery')
+    ) {
         $url = "egallery/group/{$entity->guid}/all";
         $item = new ElggMenuItem('egallery', elgg_echo('collection:object:entity_gallery:group'), $url);
         $return[] = $item;
@@ -142,6 +146,20 @@ function egallery_item_object_set_url(\Elgg\Event $event) {
 
     $friendly_title = EgalleryOptions::includeTitleOnGalleryPhotosUrl()?elgg_get_friendly_title($entity->title):"";
     return "egallery/photo/{$entity->guid}/$friendly_title";
+}
+
+/**
+ * Called before an uploaded file is moved to the filestore
+ *
+ * @param \Elgg\Event $event 'upload', 'file'
+ *
+ * @return void
+ */
+function egallery_unique_upload_filename(\Elgg\Event $event) {
+    $file = $event->getParam('file');
+    if ($file instanceof \GalleryItem) {
+        $file->setUniqueOriginalFile((string) $file->originalfilename);
+    }
 }
 
 /**
@@ -187,8 +205,8 @@ function egallery_item_upload(\Elgg\Event $event) {
 
     // e.g. the file is not an image
     if (!$created) {
+        // the guid is kept, so as the page asks for the photo and shows the error of egallery/get_latest_item
         $return['success'] = false;
-        $return['guid'] = false;
         $return['messages'][] = elgg_echo('egallery:item:upload:failed');
     }
 

@@ -142,6 +142,16 @@ return [
 				'egallery_delete_item_files' => [],
 			],
 		],
+		'upload' => [
+			'file' => [
+				'egallery_unique_upload_filename' => [],
+			],
+		],
+		'container_logic_check' => [
+			'object' => [
+				\Egallery\Elgg\GroupToolContainerLogicCheck::class => [],
+			],
+		],
 		'upload:after' => [
 			'dropzonejs_api' => [
 				'egallery_item_upload' => [],

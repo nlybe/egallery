@@ -28,6 +28,12 @@ Integration with [sharemaps](https://github.com/nlybe/Elgg-Sharemaps) plugin, so
 - Remove the files of photos also when their gallery, group or other container is deleted
 - Keep the existing copies of a photo when resizing fails, and remove uploads which cannot be resized
 - Fix the "show description" setting appearing enabled when it is disabled
+- Give each original a unique filename, so as files with the same name do not overwrite each other
+- The edit actions accept only galleries and photos, and photos can be moved only to a gallery
+- Require Elgg 5.x
+- No gallery pages, menu link or new galleries in groups which have galleries turned off
+- Show an error when an uploaded file cannot be processed
+- Return "not found" for missing images and entities, and fix a warning on commenting checks
 
 ## 5.5.2 (Aug 2023)
 

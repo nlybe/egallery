@@ -290,7 +290,7 @@ class EntityGallery extends ElggObject {
 	 * @return bool
 	 */
     public function canComment(int $user_guid = 0): bool {
-		$result = parent::canComment($user_guid, $default);
+		$result = parent::canComment($user_guid);
 		if (!$result) {
 			return $result;
 		}

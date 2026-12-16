@@ -45,7 +45,7 @@ $images = elgg_get_entities([
 $i = 0;
 if (is_array($images) && sizeof($images) > 0) {
     foreach ($images as $image) {
-        $pieces = explode("/", $image->getFilename());
+        $originalfilename = basename($image->getFilename());
 
         $file = new GalleryItem;
         $file->title = $image->title;
@@ -55,17 +55,18 @@ if (is_array($images) && sizeof($images) > 0) {
         $file->time_updated = $image->time_updated;
         $file->time_created = $image->time_created;
         $file->access_id = $entity->access_id; 
-        $file->originalfilename = $pieces[2];
-        
-        $prefix = 'gallery_item';
-        $pieces = explode("/", $image->getFilename());
-        $filename = elgg_strtolower("$prefix/{$pieces[2]}");
-        $file->setFilename($filename);
-        $file->filestore_prefix = $prefix;
-        $filestorename = $file->getFilenameOnFilestore();
+        $file->originalfilename = $originalfilename;
+        $file->filestore_prefix = 'gallery_item';
+        $file->setUniqueOriginalFile($originalfilename);
+        // creates the folder
         $file->open('write');
-		$file->close();
-		copy($image->getFilenameOnFilestore(), $file->getFilenameOnFilestore());
+        $file->close();
+        $filestorename = $file->getFilenameOnFilestore();
+        if (!copy($image->getFilenameOnFilestore(), $filestorename)) {
+            elgg_log("Could not copy the image {$image->guid} to gallery {$entity->guid}", 'ERROR');
+            @unlink($filestorename);
+            continue;
+        }
         
         if ($file->save()) {
             \Egallery\GeoLocation::saveFromFile($file, $image->getFilenameOnFilestore());
