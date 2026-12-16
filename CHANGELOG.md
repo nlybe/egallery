@@ -1,5 +1,40 @@
 # Change Log
 
+## 5.6.0 (Dec 2026)
+Integration with [sharemaps](https://github.com/nlybe/Elgg-Sharemaps) plugin, so photos in the gallery of a sharemaps map are shown on the map, and the map owner can correct their positions.
+
+- Read the GPS position from the EXIF data of the original at upload and tidypics import, and save it as geo:lat / geo:long
+- Add the "Read photo locations" upgrade for photos uploaded before 
+- Answer the sharemaps "map_photos" event with the located photos, with setting "Show photos on maps" to turn it off
+- Only the owner of a map (and admins) can add a gallery or photos to it
+- Fix the upload handler failing on refused or failed uploads
+- Read the camera, lens, focal length, aperture, exposure and ISO from the EXIF data at upload and tidypics import, and show them with the date taken on the photo page
+- Add a gallery setting to show or hide the date taken and camera data of its photos
+- Add the "Read photo camera data" upgrade for photos uploaded before
+- Add alternative text and photographer credit to photos; the alternative text is used as the image alt, falling back to the title, also on the image of the popup view
+- Add English and Greek strings
+- Add selecting several photos of a gallery and deleting them with one click
+- Add sorting of the photos of a gallery: newest, oldest, date taken, title A-Z, title Z-A and custom order
+- Added mass photos deletion on gallery
+- Change who can see several selected photos of a gallery at once
+- Set the credit and add tags to several selected photos at once
+- Load thumbnails lazily
+- Show photos with an EXIF orientation upright, and add the "Fix photo orientation" upgrade for photos uploaded before
+- Add a slideshow button to the popup view
+- Filter the photos of a gallery by tag
+- Add a text watermark on the larger copies of photos, set in the plugin settings, and "Update watermark" for existing photos
+- Restrict the photos too when the access of their gallery is restricted
+- Do not let proxies cache photos which are not public
+- Remove the files of photos also when their gallery, group or other container is deleted
+- Keep the existing copies of a photo when resizing fails, and remove uploads which cannot be resized
+- Fix the "show description" setting appearing enabled when it is disabled
+- Give each original a unique filename, so as files with the same name do not overwrite each other
+- The edit actions accept only galleries and photos, and photos can be moved only to a gallery
+- Require Elgg 5.x
+- No gallery pages, menu link or new galleries in groups which have galleries turned off
+- Show an error when an uploaded file cannot be processed
+- Return "not found" for missing images and entities, and fix a warning on commenting checks
+
 ## 5.5.2 (Aug 2023)
 
 - Improve error messages and redirects

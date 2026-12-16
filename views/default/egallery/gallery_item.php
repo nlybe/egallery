@@ -17,19 +17,33 @@ if (!$file instanceof \GalleryItem) {
     return;
 }
     
-$thumb_url = elgg_get_site_url() . "egallery/item/{$file->getGUID()}/{$thumb_size}/" . md5($file->time_created) . '.jpg';
-$full_url = elgg_get_site_url() . "egallery/item/{$file->getGUID()}/master/" . md5($file->time_created) . '.jpg';
-$original_url = elgg_get_site_url() . "egallery/item/{$file->getGUID()}/original/" . md5($file->time_created) . '.jpg';
+$thumb_url = $file->getImageURL($thumb_size);
+$full_url = $file->getImageURL('master');
+$original_url = $file->getImageURL('original');
+
+$img = [
+    'src' => $thumb_url,
+    'alt' => $file->getAltText(),
+];
+if ($thumb_size !== 'master') {
+    // the large image of the photo page is visible at once, so it is not deferred
+    $img['loading'] = 'lazy';
+
+    // the space of square thumbnails is kept before they are loaded
+    $size = elgg_get_config('gallery_item_sizes')[$thumb_size] ?? null;
+    if ($size && $size['square']) {
+        $img['width'] = $size['w'];
+        $img['height'] = $size['h'];
+    }
+}
 
 $item .= elgg_view('output/url', [
     'class' => 'elgg-showcase-screenshot elgg-photo '.$item_class,
     'href' => $full_url,
     'rel' => 'showcase-gallery',
+    'data-alt' => $file->getAltText(),
     'title' => $file->description?$file->getDescription():$file->title,
-    'text' => elgg_view('output/img', [
-        'src' => $thumb_url,
-        'alt' => $file->title,
-    ]),
+    'text' => elgg_view('output/img', $img),
 ]);
 
 if ($caption_view) {
@@ -95,6 +109,14 @@ if ($show_icons) {
     }
 
     $item .= elgg_format_element('div', ['class' => 'elgg-egallery-item-icons'], $icons);
+}
+
+if (elgg_extract('selectable', $vars, false) && $file->canDelete()) {
+    $item .= elgg_format_element('label', ['class' => 'elgg-egallery-item-select', 'title' => elgg_echo('egallery:items:select')], elgg_format_element('input', [
+        'type' => 'checkbox',
+        'class' => 'egallery-select-item',
+        'value' => $file->guid,
+    ]));
 }
 
 echo $item;

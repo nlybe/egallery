@@ -7,7 +7,7 @@
 // Get variables
 $item_guid = get_input("item");
 
-$item = get_entity($item_guid);
+$item = get_entity((int) $item_guid);
 if (!$item instanceof \GalleryItem) {
     return elgg_error_response(elgg_echo('egallery:invalid_item'));
 }

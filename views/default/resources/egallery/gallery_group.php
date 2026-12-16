@@ -7,11 +7,13 @@
 use Egallery\EgalleryOptions;
 use Elgg\Exceptions\Http\EntityNotFoundException;
 
-$guid = elgg_extract('guid', $vars);
+$guid = (int) elgg_extract('guid', $vars);
 $group = get_entity($guid);
-if (!$group) {
+if (!$group instanceof \ElggGroup) {
 	throw new EntityNotFoundException();
 }
+
+elgg_group_tool_gatekeeper('entity_gallery', $group->guid);
 
 elgg_push_breadcrumb(elgg_echo('groups'), 'groups');
 elgg_push_collection_breadcrumbs('object', 'entity_gallery', $group);

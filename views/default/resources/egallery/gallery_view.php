@@ -16,6 +16,10 @@ $vars['gallery_view'] = get_input('v');
 $vars['gallery'] = $entity;
 
 $container = $entity->getContainerEntity();
+if ($container instanceof \ElggGroup) {
+    elgg_group_tool_gatekeeper('entity_gallery', $container->guid);
+}
+
 $sub = $container->getSubtype();
 if (!EgalleryOptions::isEntityTypeGalleryEnabled($sub)) {
     throw new BadRequestException();

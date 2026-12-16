@@ -12,8 +12,12 @@ require_once(dirname(__FILE__) . '/lib/functions.php');
 return [
     'plugin' => [
         'name' => 'Entities Gallery',
-		'version' => '5.5.2',
+		'version' => '5.6.0',
 		'dependencies' => [
+			// optional, the photos of a map's gallery are shown on the map
+			'sharemaps' => [
+				'must_be_active' => false,
+			],
 			'dropzonejs_api' => [
 				'must_be_active' => true,
                 'version' => '>5'
@@ -52,6 +56,12 @@ return [
         'egallery/get_latest_item' => [],
         'egallery/gallery_set_cover' => [],
         'egallery/gallery_item_edit' => [],
+        'egallery/gallery_item_position' => [],
+        'egallery/gallery_item_order' => [],
+        'egallery/gallery_items_delete' => [],
+        'egallery/gallery_items_access' => [],
+        'egallery/gallery_items_edit' => [],
+        'egallery/gallery_items_rebuild' => [],
     ],
 	'routes' => [
         'edit:object:entity_gallery' => [
@@ -122,6 +132,26 @@ return [
 				'egallery_gallery_owner_menu' => [],
 			],
 		],
+		'update:after' => [
+			'object' => [
+				'egallery_tighten_items_access' => [],
+			],
+		],
+		'delete' => [
+			'object' => [
+				'egallery_delete_item_files' => [],
+			],
+		],
+		'upload' => [
+			'file' => [
+				'egallery_unique_upload_filename' => [],
+			],
+		],
+		'container_logic_check' => [
+			'object' => [
+				\Egallery\Elgg\GroupToolContainerLogicCheck::class => [],
+			],
+		],
 		'upload:after' => [
 			'dropzonejs_api' => [
 				'egallery_item_upload' => [],
@@ -130,6 +160,16 @@ return [
 		'view_vars' => [
 			'object/elements/full' => [
 				'egallery_filter_full_view_vars' => [],
+			],
+		],
+		'container_permissions_check' => [
+			'object' => [
+				'egallery_map_container_permissions' => [],
+			],
+		],
+		'map_photos' => [
+			'sharemaps' => [
+				'egallery_map_photos' => [],
 			],
 		],
 		'prepare' => [
@@ -145,6 +185,8 @@ return [
 		'gallery_site_menu_item' => 'yes',
 		'enable_tidypics_import' => 'no',
 		'tidypics_import_admin_only' => 'no',
+		'show_photos_on_maps' => 'yes',
+		'watermark_text' => '',
 	],
 	'widgets' => [
 		'entity_gallery' => [
@@ -158,6 +200,12 @@ return [
 		'css/admin' => [
 			'egallery/egallery_admin.css' => [],
 		],
+	],
+	'upgrades' => [
+		\Egallery\Upgrades\ReadPhotoLocations::class,
+		\Egallery\Upgrades\ReadPhotoDates::class,
+		\Egallery\Upgrades\ReadPhotoCameraInfo::class,
+		\Egallery\Upgrades\FixPhotoOrientation::class,
 	],
 ];
 
