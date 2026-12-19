@@ -46,7 +46,7 @@ else {
 
 
 $imprint = [];
-if (!$container instanceof \ElggUser && !$container instanceof \ElggGroup) {
+if ($container && !$container instanceof \ElggUser && !$container instanceof \ElggGroup) {
     $imprint[] = [
         'icon_name' => 'angle-double-up',
         'content' => elgg_view('output/url', [
@@ -71,7 +71,7 @@ if ($full && !elgg_in_context('gallery')) {
 
     echo elgg_view('object/elements/full', $params);
 
-    if ($container->canWriteToContainer(0, 'object', EntityGallery::SUBTYPE)) {
+    if ($container && $container->canWriteToContainer(0, 'object', EntityGallery::SUBTYPE)) {
         $form_vars = ['name' => 'photos_upload', 'enctype' => 'multipart/form-data', 'class' => 'dropzone'];
         echo elgg_view_form('egallery/photos_upload', $form_vars, [
             'container_guid' => $entity->getGUID(), 
