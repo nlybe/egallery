@@ -17,8 +17,10 @@ if (!$entity instanceof \GalleryItem) {
 }
 
 $container = $entity->getContainerEntity();
-$container_container = $container->getContainerEntity();
+// the gallery may be visible to fewer people than the photo
+$container_container = $container?->getContainerEntity();
 if ($container_container instanceof \ElggGroup) {
+    elgg_group_tool_gatekeeper('entity_gallery', $container_container->guid);
     elgg_push_breadcrumb(elgg_echo('groups'), 'groups');
     elgg_push_entity_breadcrumbs($container, true);
 }

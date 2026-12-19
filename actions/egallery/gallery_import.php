@@ -45,8 +45,7 @@ $images = elgg_get_entities([
 $i = 0;
 if (is_array($images) && sizeof($images) > 0) {
     foreach ($images as $image) {
-        $i++;
-        $pieces = explode("/", $image->getFilename());
+        $originalfilename = basename($image->getFilename());
 
         $file = new GalleryItem;
         $file->title = $image->title;
@@ -56,38 +55,32 @@ if (is_array($images) && sizeof($images) > 0) {
         $file->time_updated = $image->time_updated;
         $file->time_created = $image->time_created;
         $file->access_id = $entity->access_id; 
-        $file->originalfilename = $pieces[2];
-        
-        $prefix = 'gallery_item';
-        $pieces = explode("/", $image->getFilename());
-        $filename = elgg_strtolower("$prefix/{$pieces[2]}");
-        $file->setFilename($filename);
-        $file->filestore_prefix = $prefix;
-        $filestorename = $file->getFilenameOnFilestore();
+        $file->originalfilename = $originalfilename;
+        $file->filestore_prefix = 'gallery_item';
+        $file->setUniqueOriginalFile($originalfilename);
+        // creates the folder
         $file->open('write');
-		$file->close();
-		copy($image->getFilenameOnFilestore(), $file->getFilenameOnFilestore());
+        $file->close();
+        $filestorename = $file->getFilenameOnFilestore();
+        if (!copy($image->getFilenameOnFilestore(), $filestorename)) {
+            elgg_log("Could not copy the image {$image->guid} to gallery {$entity->guid}", 'ERROR');
+            @unlink($filestorename);
+            continue;
+        }
         
-        if ($file->save()) {                
-            $icon_sizes = elgg_get_config('gallery_item_sizes'); 
-            foreach ($icon_sizes as $name => $size_info) {   
-                try {
-                    $file->setFilename("gallery_item/".$file->getGUID()."_".$name.".jpg");
-                    // touch file location in order to create the file
-                    $file->open('write');
-                    $file->close();
+        if ($file->save()) {
+            \Egallery\GeoLocation::saveFromFile($file, $image->getFilenameOnFilestore());
+            \Egallery\TakenDate::saveFromFile($file, $image->getFilenameOnFilestore());
+            \Egallery\CameraInfo::saveFromFile($file, $image->getFilenameOnFilestore());
 
-                    $resized = elgg_save_resized_image($filestorename, $file->getFilenameOnFilestore(), [
-                        'w' => $size_info['w'], 
-                        'h' => $size_info['h'], 
-                        'square' => $size_info['square'], 
-                        'upscale' => $size_info['upscale']
-                    ]);
-                } catch (Exception $e) {
-                    if ($file->exists()) {
-                        $file->delete();
-                    }
-                }        
+            try {
+                \Egallery\Derivatives::create($file, $filestorename);
+                $i++;
+            } catch (Exception $e) {
+                elgg_log($e->getMessage(), 'ERROR');
+                if ($file->exists()) {
+                    $file->delete();
+                }
             }
         }
 

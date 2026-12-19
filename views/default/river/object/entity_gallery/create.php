@@ -10,7 +10,11 @@ if (!$item instanceof ElggRiverItem) {
 }
 
 $object = $item->getObjectEntity();
-$container = $object->getContainerEntity();
+$container = $object ? $object->getContainerEntity() : null;
+if (!$object || !$container) {
+	// e.g. the container is not visible to the viewer
+	return;
+}
 $vars['message'] = elgg_echo("river:object:entity_gallery:container", [
 	elgg_view('output/url', [
 		'href' => $container->getURL(),
@@ -18,6 +22,6 @@ $vars['message'] = elgg_echo("river:object:entity_gallery:container", [
 		'text' => $container->getDisplayName(),
 	])
 ]);
-$vars['message'] .= $entity->description?elgg_get_excerpt($entity->description):'';
+$vars['message'] .= $object->description?elgg_get_excerpt($object->description):'';
 
 echo elgg_view('river/elements/layout', $vars);

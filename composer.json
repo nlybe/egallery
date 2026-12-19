@@ -21,10 +21,13 @@
         "composer/installers": ">=1.0.8",
         "nlybe/dropzonejs_api": ">=5.3"
     },
+    "suggest": {
+        "nlybe/sharemaps": "Shows the photos of a map's gallery on the map"
+    },
     "extra": {
         "installer-name": "egallery"
     },
 	"conflict": {
-		"elgg/elgg": "<5.0"
+		"elgg/elgg": "<5.0 || >=6.0"
 	}
 }

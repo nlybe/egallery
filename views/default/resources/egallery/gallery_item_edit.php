@@ -4,8 +4,13 @@
  * @package egallery 
  */
 
-$guid = elgg_extract('guid', $vars, '');
+use Elgg\Exceptions\Http\EntityNotFoundException;
+
+$guid = (int) elgg_extract('guid', $vars);
 $file = get_entity($guid);
+if (!$file instanceof \GalleryItem) {
+    throw new EntityNotFoundException();
+}
 
 if (!$file->canEdit()) {
     echo elgg_format_element('h3', [], elgg_echo('egallery:invalid_access'));

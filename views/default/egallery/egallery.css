@@ -82,3 +82,103 @@
 .elgg-form-egallery-photos-upload {
     margin: 20px 0;
 }
+.egallery-sort {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0.5rem 0;
+}
+
+.egallery-sort .elgg-state-selected {
+    font-weight: bold;
+}
+
+.egallery-sortable li {
+    cursor: move;
+}
+
+.egallery-access-change {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.egallery-access-change select {
+    width: auto;
+}
+
+.egallery-bulk-edit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.egallery-bulk-edit input {
+    width: auto;
+}
+
+/* slideshow button of the popup: a round play/pause icon next to the close button */
+#colorbox #cboxSlideshow {
+    position: absolute;
+    top: 0;
+    bottom: auto;
+    right: 0;
+    margin: -15px 20px 0 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #000;
+    box-shadow: 0 0 0 2px #fff;
+    /* the text is only for screen readers */
+    font-size: 0;
+}
+
+#colorbox #cboxSlideshow::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    height: 10px;
+    box-sizing: border-box;
+}
+
+/* play */
+#colorbox.cboxSlideshow_off #cboxSlideshow::before {
+    left: 8px;
+    width: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid #fff;
+}
+
+/* pause */
+#colorbox.cboxSlideshow_on #cboxSlideshow::before {
+    left: 7px;
+    width: 8px;
+    border-left: 3px solid #fff;
+    border-right: 3px solid #fff;
+}
+
+.egallery-select-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin: 0.5rem 0;
+}
+
+.elgg-egallery li {
+    position: relative;
+}
+
+.elgg-egallery-item-select {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    padding: 2px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 3px;
+    line-height: 1;
+    cursor: pointer;
+}

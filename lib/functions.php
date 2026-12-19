@@ -23,6 +23,8 @@ function entity_gallery_prepare_form_vars($container = null, $egallery = null) {
         'entity' => $egallery,
         'guid' => null,
         'comments_on' => NULL,
+        'sort_default' => NULL,
+        'show_exif' => NULL,
     ];
 
     if ($egallery) {
@@ -58,6 +60,8 @@ function entity_gallery_item_prepare_form_vars($entity = null) {
         'title' => '',
         'description' => '',
         'url' => '',
+        'alt_text' => '',
+        'credit' => '',
         'tags' => '',
         'access_id' => elgg_get_default_access(),
         'owner_guid' => elgg_get_page_owner_guid(),
