@@ -120,9 +120,10 @@ class GalleryItem extends ElggFile {
      * 
      * @return boolean
      */
-    public function delete(bool $recursive = true): bool {
+    public function delete(bool $recursive = true, ?bool $persistent = null): bool {
         // ElggFile::delete() would remove the original even if another photo uses it
-        return \ElggEntity::delete($recursive);
+        // $persistent is false when the photos are moved to the trash along with their group
+        return \ElggEntity::delete($recursive, $persistent);
     }
 
     /**
@@ -158,7 +159,7 @@ class GalleryItem extends ElggFile {
      * @return bool
      */
     protected function isOriginalShared(string $path): bool {
-        return elgg_call(ELGG_IGNORE_ACCESS | ELGG_SHOW_DISABLED_ENTITIES, function() use ($path) {
+        return elgg_call(ELGG_IGNORE_ACCESS | ELGG_SHOW_DISABLED_ENTITIES | ELGG_SHOW_DELETED_ENTITIES, function() use ($path) {
             $items = elgg_get_entities([
                 'type' => 'object',
                 'subtype' => self::SUBTYPE,

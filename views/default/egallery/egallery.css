@@ -96,6 +96,8 @@
 
 .egallery-sortable li {
     cursor: move;
+    /* no effect on the layout of flex items, but makes jQuery UI sortable handle them as a horizontal list */
+    float: left;
 }
 
 .egallery-access-change {

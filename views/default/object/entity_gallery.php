@@ -4,7 +4,7 @@
  * @package egallery 
  */
 
-elgg_require_js('egallery/gallery_popup');
+elgg_import_esm('egallery/gallery_popup');
 $full = elgg_extract('full_view', $vars, false);
 $entity = elgg_extract('entity', $vars, false);
 

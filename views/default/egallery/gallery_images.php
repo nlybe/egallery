@@ -6,7 +6,7 @@
 
 use Egallery\EgalleryOptions;
 
-elgg_require_js('egallery/gallery');
+elgg_import_esm('egallery/gallery');
 
 $egallery = elgg_extract('gallery', $vars, '');
 if (!$egallery instanceof \EntityGallery) {
@@ -30,7 +30,7 @@ $list_options = [
 ];
 if (elgg_extract('sortable', $vars, false)) {
     // the owner can drag the photos to a new order
-    elgg_require_js('egallery/sortable');
+    elgg_import_esm('egallery/sortable');
     $list_options['class'] .= ' egallery-sortable';
     $list_options['data-gallery-guid'] = $egallery->guid;
 }
@@ -41,7 +41,7 @@ if (elgg_extract('selectable', $vars, false)) {
     foreach ($images as $image) {
         if ($image->canDelete()) {
             // the owner can select photos, so as to delete them or change who can see them in one go
-            elgg_require_js('egallery/select');
+            elgg_import_esm('egallery/select');
             $access = elgg_view('input/access', [
                 'class' => 'egallery-access',
                 'aria-label' => elgg_echo('access'),

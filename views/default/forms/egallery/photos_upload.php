@@ -4,7 +4,7 @@
  * @package egallery 
  */
 
-elgg_require_js('egallery/photos_upload'); 
+elgg_import_esm('egallery/photos_upload'); 
 
 if (elgg_is_active_plugin('dropzonejs_api')) {
     $container_guid = elgg_extract('container_guid', $vars);

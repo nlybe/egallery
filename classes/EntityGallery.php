@@ -127,10 +127,11 @@ class EntityGallery extends ElggObject {
                 break;
             case self::SORT_TITLE_ASC:
             case self::SORT_TITLE_DESC:
-                $options['order_by_metadata'] = [
-                    'name' => 'title',
+                $options['sort_by'] = [
+                    'property' => 'title',
                     'direction' => $sort === self::SORT_TITLE_ASC ? 'ASC' : 'DESC',
-                    'as' => 'text',
+                    // keep the photos which have no title
+                    'join_type' => 'left',
                 ];
                 break;
             case self::SORT_TAKEN:
@@ -253,7 +254,7 @@ class EntityGallery extends ElggObject {
         }
 
         // also the photos which the current user cannot see or edit, e.g. those of others in a group gallery
-        elgg_call(ELGG_IGNORE_ACCESS | ELGG_SHOW_DISABLED_ENTITIES, function() use ($old_access_id, $new) {
+        elgg_call(ELGG_IGNORE_ACCESS | ELGG_SHOW_DISABLED_ENTITIES | ELGG_SHOW_DELETED_ENTITIES, function() use ($old_access_id, $new) {
             $items = elgg_get_entities([
                 'type' => 'object',
                 'subtype' => GalleryItem::SUBTYPE,

@@ -4,7 +4,7 @@
  * @package egallery 
  */
 
-elgg_require_js('egallery/gallery');
+elgg_import_esm('egallery/gallery');
 
 $full = elgg_extract('full_view', $vars, FALSE);
 $entity = elgg_extract('entity', $vars, FALSE);
@@ -15,8 +15,6 @@ if (!$entity) {
 
 $owner = $entity->getOwnerEntity();
 $owner_icon = elgg_view_entity_icon($owner, 'small');
-
-$author_text = elgg_view('page/elements/by_line', $vars);
 
 if ($full && !elgg_in_context('gallery')) {
     $body .= elgg_format_element('div', ['class' => 'elgg-image-block clearfix'], elgg_view('egallery/gallery_item', [

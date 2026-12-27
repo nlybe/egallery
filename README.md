@@ -1,6 +1,6 @@
 # Attach photos on Elgg Entities
 
-![Elgg 5.1](https://img.shields.io/badge/Elgg-5.1-orange.svg?style=flat-square)
+![Elgg 6.x](https://img.shields.io/badge/Elgg-6.x-orange.svg?style=flat-square)
 
 This plugin offers users the feature to create galleries and upload photos.
 
@@ -12,9 +12,9 @@ The plugin uses the [DropzoneJS API for Elgg](https://github.com/nlybe/elgg-drop
 
 ## Requirements
 
-- Elgg 5.x
-- PHP 8.0 or newer
-- [dropzonejs_api](https://github.com/nlybe/elgg-dropzonejs) 5.3 or newer, installed and active
+- Elgg 6.x
+- PHP 8.1 or newer
+- [dropzonejs_api](https://github.com/nlybe/elgg-dropzonejs) 6.0 or newer, installed and active
 
 PHP extensions:
 

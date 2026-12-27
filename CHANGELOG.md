@@ -1,5 +1,15 @@
 # Change Log
 
+## 6.7.0 (Dec 2026)
+Upgraded for Elgg 6.x compatibility. Requires Elgg 6, PHP 8.1 and DropzoneJS API 6.0
+
+- Convert the JavaScript from AMD to ES modules
+- Make GalleryItem::delete() compatible with Elgg 6, so photos go to the trash and can be restored along with their group
+- Also check trashed photos before removing a shared original, and when restricting the access of a gallery
+- Fix sorting of photos by title, which had no effect
+- Fix the styles of the plugin settings page not being loaded
+- Fix dragging photos sideways not changing their custom order
+
 ## 5.6.0 (Dec 2026)
 Integration with [sharemaps](https://github.com/nlybe/Elgg-Sharemaps) plugin, so photos in the gallery of a sharemaps map are shown on the map, and the map owner can correct their positions.
 

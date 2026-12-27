@@ -12,7 +12,7 @@ require_once(dirname(__FILE__) . '/lib/functions.php');
 return [
     'plugin' => [
         'name' => 'Entities Gallery',
-		'version' => '5.6.0',
+		'version' => '6.7.0',
 		'dependencies' => [
 			// optional, the photos of a map's gallery are shown on the map
 			'sharemaps' => [
@@ -20,7 +20,7 @@ return [
 			],
 			'dropzonejs_api' => [
 				'must_be_active' => true,
-                'version' => '>5'
+                'version' => '>=6.0'
 			]
 		],
 	],	
@@ -197,7 +197,7 @@ return [
 		'elgg.css' => [
 			'egallery/egallery.css' => [],
 		],
-		'css/admin' => [
+		'admin.css' => [
 			'egallery/egallery_admin.css' => [],
 		],
 	],
