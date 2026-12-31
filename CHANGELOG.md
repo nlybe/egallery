@@ -1,5 +1,10 @@
 # Change Log
 
+## 7.8 (Dec 2026)
+
+- Upgraded for Elgg 7.x compatibility (requires PHP 8.3); Elgg 6.x is no longer supported
+- Galleries are shown in the activity again (`river_emittable` capability)
+
 ## 6.7.0 (Dec 2026)
 Upgraded for Elgg 6.x compatibility. Requires Elgg 6, PHP 8.1 and DropzoneJS API 6.0
 

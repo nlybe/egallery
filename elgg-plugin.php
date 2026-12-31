@@ -12,7 +12,7 @@ require_once(dirname(__FILE__) . '/lib/functions.php');
 return [
     'plugin' => [
         'name' => 'Entities Gallery',
-		'version' => '6.7.0',
+		'version' => '7.8',
 		'dependencies' => [
 			// optional, the photos of a map's gallery are shown on the map
 			'sharemaps' => [
@@ -20,7 +20,7 @@ return [
 			],
 			'dropzonejs_api' => [
 				'must_be_active' => true,
-                'version' => '>=6.0'
+                'version' => '>=7.0'
 			]
 		],
 	],	
@@ -34,6 +34,7 @@ return [
 				'commentable' => true,
 				'searchable' => true,
 				'likable' => true,
+				'river_emittable' => true,
 			],
         ],
         [
